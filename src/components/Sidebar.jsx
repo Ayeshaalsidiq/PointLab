@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, Clock, MessageSquare, AlertTriangle } from 'lucide-react';
+import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, Clock, MessageSquare, AlertTriangle, QrCode } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 
 const Sidebar = () => {
   const navigate = useNavigate();
   const { user, logout } = useUser();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [showQRModal, setShowQRModal] = useState(false);
   
   const displayName = user?.nama || user?.name || 'Member PointLab';
   const displayInitial = displayName.charAt(0).toUpperCase();
@@ -39,6 +40,10 @@ const Sidebar = () => {
             <Tag size={22} strokeWidth={1.5} />
             <span>Promo</span>
           </NavLink>
+          <NavLink to="/membership" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+            <QrCode size={22} strokeWidth={1.5} />
+            <span>QR</span>
+          </NavLink>
           <NavLink to="/redeem" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
             <ShoppingBag size={22} strokeWidth={1.5} />
             <span>Redeem</span>
@@ -46,14 +51,6 @@ const Sidebar = () => {
           <NavLink to="/membership" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
             <CircleUser size={22} strokeWidth={1.5} />
             <span>Profile</span>
-          </NavLink>
-          <NavLink to="/history" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
-            <Clock size={22} strokeWidth={1.5} />
-            <span>Riwayat</span>
-          </NavLink>
-          <NavLink to="/feedback" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
-            <MessageSquare size={22} strokeWidth={1.5} />
-            <span>Feedback</span>
           </NavLink>
         </nav>
 
@@ -87,6 +84,58 @@ const Sidebar = () => {
           </div>
         </div>
       </aside>
+
+      {/* QR Member Modal */}
+      {showQRModal && (
+        <div
+          onClick={() => setShowQRModal(false)}
+          style={{
+            position: 'fixed',
+            top: 0, left: 0, right: 0, bottom: 0,
+            background: 'rgba(0,0,0,0.65)', zIndex: 9999,
+            display: 'flex', justifyContent: 'center', alignItems: 'center',
+            padding: '1.5rem', backdropFilter: 'blur(5px)'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: 'white', borderRadius: '24px', padding: '2rem',
+              width: '100%', maxWidth: '320px', display: 'flex',
+              flexDirection: 'column', alignItems: 'center',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.2)', animation: 'slideFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+            }}
+          >
+            <div style={{
+              width: '80px', height: '80px', borderRadius: '50%',
+              background: '#FEF3C7', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#F59E0B', marginBottom: '1rem'
+            }}>
+              <QrCode size={40} />
+            </div>
+            <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.25rem', fontWeight: 700, textAlign: 'center' }}>
+              QR Member
+            </h3>
+            <div style={{ fontSize: '0.8rem', color: '#64748B', fontWeight: 600, marginBottom: '1rem' }}>
+              {user?.rfid_tag_id ? `RFID: ${user.rfid_tag_id}` : (user?.memberCode ? `KODE: ${user.memberCode}` : `ID: ${user?.id || 'MEMBER'}`)}
+            </div>
+            <div style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '16px', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <QrCode size={160} color="#1E293B" />
+              <span style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'monospace', letterSpacing: '1px' }}>
+                {user?.rfid_tag_id || user?.memberCode || user?.id || 'POINTLAB-001'}
+              </span>
+            </div>
+            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.8rem', color: '#64748B', textAlign: 'center', lineHeight: 1.5 }}>
+              Tunjukkan kode QR atau tap kartu RFID ini ke kasir WarmingUp untuk mengumpulkan poin dan mendapatkan diskon.
+            </p>
+            <button
+              onClick={() => setShowQRModal(false)}
+              style={{ width: '100%', padding: '0.85rem', background: '#1E293B', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
