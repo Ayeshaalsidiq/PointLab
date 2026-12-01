@@ -623,6 +623,52 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--accent-primary);
   }
 
+  /* Floating QR Button */
+  .nav-item.qr-floating {
+    position: relative;
+    z-index: 10;
+    margin-top: -18px;
+    transform: translateY(4px);
+    padding: 0.65rem 0.5rem;
+  }
+
+  .nav-item.qr-floating .qr-icon-container {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    background: #FF7A03;
+    border: 4px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(255, 122, 3, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nav-item.qr-floating .qr-icon-container:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(255, 122, 3, 0.55);
+  }
+
+  .nav-item.qr-floating .qr-icon-container svg {
+    color: white;
+  }
+
+  .nav-item.qr-floating span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1E293B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.25rem;
+  }
+
+  .bottom-sheet-wrapper,
+  .sidebar.qr-floating-parent {
+    overflow: visible;
+  }
+
   .dashboard-grid {
     grid-template-columns: 1fr;
   }

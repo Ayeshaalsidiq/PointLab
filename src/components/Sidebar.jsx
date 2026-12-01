@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, Clock, MessageSquare, AlertTriangle, QrCode } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 
 const Sidebar = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, logout } = useUser();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showQRModal, setShowQRModal] = useState(false);
@@ -21,7 +22,7 @@ const Sidebar = () => {
 
   return (
     <>
-      <aside className="sidebar">
+      <aside className="sidebar qr-floating-parent">
         <div className="sidebar-logo">
           <div style={{ background: 'var(--gradient-primary)', padding: '0.5rem', borderRadius: '12px', display: 'flex', alignItems: 'center' }}>
             <Hexagon color="white" size={24} strokeWidth={1.5} />
@@ -40,10 +41,44 @@ const Sidebar = () => {
             <Tag size={22} strokeWidth={1.5} />
             <span>Promo</span>
           </NavLink>
-          <NavLink to="/membership" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
-            <QrCode size={22} strokeWidth={1.5} />
-            <span>QR</span>
-          </NavLink>
+          {/* QR Floating Button */}
+          <div
+            onClick={() => setShowQRModal(true)}
+            className={`nav-item qr-floating ${location.pathname === '/membership' ? 'active' : ''}`}
+            style={{
+              flex: 1,
+              padding: '0.65rem 0.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: '20px',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease',
+            }}
+            title="Tampilkan QR Member"
+          >
+            <div style={{
+              width: '56px',
+              height: '56px',
+              borderRadius: '20px',
+              background: '#FF7A03',
+              border: '4px solid white',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              boxShadow: '0 4px 12px rgba(255, 122, 3, 0.45)',
+              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.08)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            >
+              <QrCode size={28} color="white" strokeWidth={2.5} />
+            </div>
+            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#1E293B', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              QR
+            </span>
+          </div>
           <NavLink to="/redeem" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
             <ShoppingBag size={22} strokeWidth={1.5} />
             <span>Redeem</span>
