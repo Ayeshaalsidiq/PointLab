@@ -478,6 +478,36 @@ export const UserProvider = ({ children }) => {
     }
   };
 
+  // Method Verify Register OTP
+  const verifyRegisterOtp = async ({ email, otp }) => {
+    setLoading(true);
+    try {
+      const res = await api.verifyRegisterOtp({ email, otp });
+      if (res.token) {
+        setToken(res.token);
+      }
+      if (res.user) {
+        setUser(res.user);
+        const mid = res.user.memberId || res.user.id || res.user.userId;
+        if (mid) {
+          setMemberId(mid);
+          localStorage.setItem('pointlab_member_id', mid);
+        }
+        const pts = res.user.currentPoints ?? res.user.coin_balance ?? 0;
+        setPoints(pts);
+      }
+      localStorage.setItem('pointlab_last_activity', Date.now().toString());
+      await Promise.allSettled([
+        refreshProfile(),
+        refreshCoinData(),
+        refreshVouchers(),
+      ]);
+      return res;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Method Redeem Promo (mendukung baik coin_promos /api/promos/redeem maupun rewards /api/members/:memberId/rewards/:rewardId/redeem)
   const redeemPromo = async (promoId) => {
     let res;
@@ -585,6 +615,7 @@ export const UserProvider = ({ children }) => {
         loading,
         login,
         register,
+        verifyRegisterOtp,
         logout,
         refreshProfile,
         refreshCoinData,

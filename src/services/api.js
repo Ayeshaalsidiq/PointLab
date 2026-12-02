@@ -97,6 +97,57 @@ export const api = {
     return payload;
   },
 
+  async resetPasswordWithOtp({ email, identifier, otp, newPassword }) {
+    return await apiRequest('/api/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify({
+        email,
+        identifier,
+        otp,
+        new_password: newPassword,
+      }),
+    });
+  },
+
+  async requestRegisterOtp({ nama, name, nim, email, phone, phone_number, memberType, member_type, password }) {
+    return await apiRequest('/api/auth/register-otp/request', {
+      method: 'POST',
+      body: JSON.stringify({
+        nama: nama || name,
+        nim,
+        email,
+        phone: phone || phone_number,
+        member_type: member_type || memberType,
+        password,
+      }),
+    });
+  },
+
+  async verifyRegisterOtp({ email, otp }) {
+    const payload = await apiRequest('/api/auth/register-otp/verify', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp }),
+    });
+    if (payload.token) {
+      setStoredToken(payload.token);
+    }
+    return payload;
+  },
+
+  async requestVerifyEmailOtp(email) {
+    return await apiRequest('/api/auth/verify-email/request', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  },
+
+  async confirmVerifyEmailOtp({ email, otp }) {
+    return await apiRequest('/api/auth/verify-email/confirm', {
+      method: 'POST',
+      body: JSON.stringify({ email, otp }),
+    });
+  },
+
   async register({ nama, name, nim, email, phone, phone_number, password }) {
     const payload = await apiRequest('/api/auth/register', {
       method: 'POST',

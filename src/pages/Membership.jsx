@@ -2,6 +2,7 @@ import { Crown, CheckCircle2, ShieldCheck, Settings, LogOut, ChevronRight, Clock
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
+import ScannableCodeCard from '../components/ScannableCodeCard';
 
 const Membership = () => {
   const navigate = useNavigate();
@@ -220,7 +221,7 @@ const Membership = () => {
                <div style={{ width: '56px', height: '56px', borderRadius: '18px', background: '#F8FAFC', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#3B82F6', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
                  <QrCode size={26} />
                </div>
-               <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1E293B' }}>QR</span>
+               <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1E293B' }}>QR &amp; Barcode</span>
              </div>
              <div onClick={() => navigate('/history')} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', transition: 'transform 0.2s' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
                <div style={{ width: '56px', height: '56px', borderRadius: '18px', background: '#F8FAFC', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#8B5CF6', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
@@ -285,22 +286,19 @@ const Membership = () => {
         </div>
       </div>
 
-      {/* QR Modal */}
+      {/* QR & Barcode Modal */}
       {showQRModal && (
         <div onClick={() => setShowQRModal(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
-          <div className="animate-fade-in" onClick={(e) => e.stopPropagation()} style={{ background: 'white', borderRadius: '24px', padding: '2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.25rem', fontWeight: 700 }}>QR Member</h3>
+          <div className="animate-fade-in" onClick={(e) => e.stopPropagation()} style={{ background: 'white', borderRadius: '24px', padding: '1.75rem', width: '100%', maxWidth: '340px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
+            <h3 style={{ margin: '0 0 0.35rem 0', color: '#1E293B', fontSize: '1.2rem', fontWeight: 700 }}>QR &amp; Barcode Member</h3>
             <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: '1rem', fontWeight: 600 }}>
-              {user?.rfid_tag_id ? `RFID: ${user.rfid_tag_id}` : (user?.memberCode ? `KODE: ${user.memberCode}` : `ID: ${user?.id || 'MEMBER'}`)}
+              {user?.memberCode ? `KODE: ${user.memberCode}` : (user?.rfid_tag_id ? `RFID: ${user.rfid_tag_id}` : `ID: ${user?.id || 'MEMBER'}`)}
             </div>
-            <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', marginBottom: '1.5rem', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <QrCode size={180} color="#1E293B" />
-              <span style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'monospace', letterSpacing: '1px' }}>
-                {user?.rfid_tag_id || user?.memberCode || user?.id || 'POINTLAB-001'}
-              </span>
+            <div style={{ width: '100%', marginBottom: '1.25rem' }}>
+              <ScannableCodeCard value={user?.memberCode || user?.rfid_tag_id || user?.id || 'POINTLAB-001'} />
             </div>
-            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.85rem', color: '#64748B', textAlign: 'center', lineHeight: 1.5 }}>
-              Tunjukkan kode QR atau tap kartu RFID ini ke kasir WarmingUp untuk mengumpulkan poin dan mendapatkan diskon.
+            <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.82rem', color: '#64748B', textAlign: 'center', lineHeight: 1.5 }}>
+              Tunjukkan QR Code atau Barcode ini (atau tap kartu RFID) ke kasir WarmingUp untuk mengumpulkan poin dan memakai voucher.
             </p>
             <button onClick={() => setShowQRModal(false)} style={{ width: '100%', padding: '0.85rem', background: '#1E293B', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Tutup</button>
           </div>

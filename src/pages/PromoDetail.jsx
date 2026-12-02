@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
-import { QrCode, Copy, Check, ArrowLeft } from 'lucide-react';
+import { Copy, Check, ArrowLeft } from 'lucide-react';
+import ScannableCodeCard from '../components/ScannableCodeCard';
 
 const PromoDetail = () => {
   const { id } = useParams();
@@ -75,14 +76,8 @@ const PromoDetail = () => {
             </div>
           </div>
 
-          <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '20px', marginBottom: '2rem', border: '1px solid #E2E8F0', width: '100%', display: 'flex', justifyContent: 'center', position: 'relative' }}>
-            {/* Corner Accents */}
-            <div style={{ position: 'absolute', top: '10px', left: '10px', width: '15px', height: '15px', borderTop: '3px solid #CBD5E1', borderLeft: '3px solid #CBD5E1' }}></div>
-            <div style={{ position: 'absolute', top: '10px', right: '10px', width: '15px', height: '15px', borderTop: '3px solid #CBD5E1', borderRight: '3px solid #CBD5E1' }}></div>
-            <div style={{ position: 'absolute', bottom: '10px', left: '10px', width: '15px', height: '15px', borderBottom: '3px solid #CBD5E1', borderLeft: '3px solid #CBD5E1' }}></div>
-            <div style={{ position: 'absolute', bottom: '10px', right: '10px', width: '15px', height: '15px', borderBottom: '3px solid #CBD5E1', borderRight: '3px solid #CBD5E1' }}></div>
-            
-            <QrCode size={180} color="#1E293B" strokeWidth={1} />
+          <div style={{ background: '#F8FAFC', padding: '1.25rem', borderRadius: '20px', marginBottom: '1.75rem', border: '1px solid #E2E8F0', width: '100%', display: 'flex', justifyContent: 'center', position: 'relative' }}>
+            <ScannableCodeCard value={voucher.code} />
           </div>
 
           <div style={{ width: '100%', marginBottom: '1.5rem' }}>
