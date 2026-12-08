@@ -1,9 +1,8 @@
-import { Trophy, Zap, MessageCircle, ShoppingBag, Coffee, Gamepad2, QrCode, Ticket, Gift, History, Crown, CheckCircle2 } from 'lucide-react';
+import { Trophy, Zap, MessageCircle, ShoppingBag, Coffee, Gamepad2, Ticket, Gift, History, Crown, CheckCircle2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
 import { buildReturnUrl } from '../lib/ssoRedirect';
-
 const Dashboard = () => {
   const navigate = useNavigate();
   const { token, user, points, tierInfo, promos, redeemedVouchers, redeemPromo } = useUser();
@@ -14,17 +13,14 @@ const Dashboard = () => {
   };
   const [activeTab, setActiveTab] = useState('Promo');
   const [activeBanner, setActiveBanner] = useState(0);
-  const [showQRModal, setShowQRModal] = useState(false);
   const [selectedVoucher, setSelectedVoucher] = useState(null);
   const [showToast, setShowToast] = useState(false);
   const [redeemingId, setRedeemingId] = useState(null);
-
   const hotPromos = (promos && promos.length > 0) ? promos.slice(0, 3) : [
     { id: 'p1', name: 'Ayam Bakar Madu Spesial', title: 'Ayam Bakar Madu Spesial', coin_cost: 200, badge: 'FAVORIT' },
     { id: 'p2', name: 'Beli Ayam Gratis Es Teh Jumbo', title: 'Beli Ayam Gratis Es Teh Jumbo', coin_cost: 400, badge: 'BEST DEAL' },
     { id: 'p3', name: 'Diskon Rp 10.000 WarmingUp', title: 'Diskon Rp 10.000 WarmingUp', coin_cost: 200, badge: 'HOT PROMO' },
   ];
-
   const handleRedeemDirect = async (promo) => {
     const cost = promo.coin_cost ?? promo.required_points ?? promo.points ?? 200;
     if (points < cost) {
@@ -41,7 +37,6 @@ const Dashboard = () => {
       setRedeemingId(null);
     }
   };
-
   useEffect(() => {
     if (activeTab !== 'Promo') return;
     const interval = setInterval(() => {
@@ -49,7 +44,6 @@ const Dashboard = () => {
     }, 2500); 
     return () => clearInterval(interval);
   }, [activeTab]);
-
   return (
     <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
       <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', flexShrink: 0 }}>
@@ -72,7 +66,6 @@ const Dashboard = () => {
           onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.01)'}
           onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
         >
-          
           {/* Bagian Kiri (Teks & Progress Bar) */}
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#1A1B27', margin: '0 0 0.25rem 0', fontFamily: 'Poppins' }}>
@@ -89,11 +82,9 @@ const Dashboard = () => {
               </div>
               <span style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>{points.toLocaleString('id-ID')} Poin</span>
             </div>
-            
             <div style={{ marginTop: '1.5rem', marginBottom: '0.75rem', fontSize: '0.75rem', color: tierInfo.colors.primary, fontWeight: 500, lineHeight: 1.4, paddingRight: '0.5rem' }}>
               {tierInfo.id === 3 ? 'Selamat! Anda telah mencapai tingkat tertinggi.' : `${(tierInfo.nextPoints - points).toLocaleString('id-ID')} poin lagi menuju tingkat selanjutnya!`}
             </div>
-            
             {/* Progress Bar */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%' }}>
               <span style={{ fontSize: '0.7rem', color: tierInfo.colors.textLight, fontWeight: 700, whiteSpace: 'nowrap' }}>{tierInfo.name}</span>
@@ -103,7 +94,6 @@ const Dashboard = () => {
               <span style={{ fontSize: '0.7rem', color: tierInfo.id === 3 ? tierInfo.gradientDashboard[1] : '#F59E0B', fontWeight: 700, whiteSpace: 'nowrap' }}>{tierInfo.nextTier}</span>
             </div>
           </div>
-
           {/* Bagian Kanan (Gambar 3D) */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transform: 'translateY(-12px)' }}>
             <div style={{ width: '95px', height: '95px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
@@ -121,7 +111,6 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-
       {/* Bottom White Area Wrapper */}
       <div style={{ 
         display: 'flex', 
@@ -166,23 +155,19 @@ const Dashboard = () => {
             </div>
           ))}
         </div>
-
         {/* Tab Content */}
         <div style={{ paddingBottom: '2rem' }}>
           {activeTab === 'Promo' && (
             <div className="tab-content">
               <div style={{ padding: '1.5rem' }}>
-                
                 {/* Carousel Container */}
                 <div style={{ position: 'relative', width: '100%', overflow: 'hidden', borderRadius: '16px', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>
-                  
                   {/* Sliding Track */}
                   <div style={{ 
                     display: 'flex', 
                     transition: 'transform 0.5s ease-in-out', 
                     transform: `translateX(-${activeBanner * 100}%)` 
                   }}>
-                    
                     {/* Banner 1: Main Game */}
                     <div style={{ 
                       minWidth: '100%', 
@@ -199,7 +184,6 @@ const Dashboard = () => {
                       {/* Decorative Elements */}
                       <div style={{ position: 'absolute', top: '-20px', right: '-20px', width: '120px', height: '120px', background: 'radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%)', borderRadius: '50%' }}></div>
                       <Gamepad2 size={90} style={{ position: 'absolute', right: '-10px', bottom: '-20px', opacity: 0.1, transform: 'rotate(-15deg)' }} />
-                      
                       <div style={{ position: 'relative', zIndex: 1 }}>
                         <div style={{ display: 'inline-block', background: 'rgba(255, 255, 255, 0.2)', backdropFilter: 'blur(8px)', padding: '0.25rem 0.6rem', borderRadius: '99px', fontSize: '0.65rem', fontWeight: 600, marginBottom: '0.75rem', letterSpacing: '0.5px' }}>
                           🎮 PLAY & EARN
@@ -209,7 +193,6 @@ const Dashboard = () => {
                           Selesaikan tantangan harian dan tukarkan dengan poin membership.
                         </p>
                       </div>
-
                       <button 
                         onClick={openGamiApp}
                         style={{ 
@@ -229,7 +212,6 @@ const Dashboard = () => {
                         Main Sekarang
                       </button>
                     </div>
-
                     {/* Banner 2: Warming Up */}
                     <div style={{ 
                       minWidth: '100%', 
@@ -246,7 +228,6 @@ const Dashboard = () => {
                       {/* Decorative Elements */}
                       <div style={{ position: 'absolute', bottom: '-40px', left: '-40px', width: '150px', height: '150px', background: 'radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%)', borderRadius: '50%' }}></div>
                       <Coffee size={100} style={{ position: 'absolute', right: '-15px', top: '10px', opacity: 0.15, transform: 'rotate(10deg)' }} />
-
                       <div style={{ position: 'relative', zIndex: 1 }}>
                         <div style={{ display: 'inline-block', background: 'rgba(255, 255, 255, 0.25)', backdropFilter: 'blur(8px)', padding: '0.25rem 0.6rem', borderRadius: '99px', fontSize: '0.65rem', fontWeight: 600, marginBottom: '0.75rem', letterSpacing: '0.5px' }}>
                           🔥 PROMO TERBATAS
@@ -256,7 +237,6 @@ const Dashboard = () => {
                           Kini buka dari pagi! Dapatkan diskon 20% untuk menu sarapan spesial.
                         </p>
                       </div>
-
                       <button 
                         onClick={() => navigate('/redeem')}
                         style={{ 
@@ -276,24 +256,19 @@ const Dashboard = () => {
                         Klaim Diskon
                       </button>
                     </div>
-
                   </div>
-
                   {/* Indicators */}
                   <div style={{ position: 'absolute', bottom: '15px', left: '0', right: '0', display: 'flex', justifyContent: 'center', gap: '8px' }}>
                     <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: activeBanner === 0 ? 'white' : 'rgba(255,255,255,0.4)', transition: 'background 0.3s' }}></div>
                     <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: activeBanner === 1 ? 'white' : 'rgba(255,255,255,0.4)', transition: 'background 0.3s' }}></div>
                   </div>
-                  
                 </div>
               </div>
             </div>
           )}
-
         {activeTab === 'Earn' && (
           <div className="tab-content" style={{ padding: '1.5rem' }}>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '1.5rem', color: '#1E293B' }}>Cara Mendapatkan Poin</h3>
-            
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {/* Game Card */}
               <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '1rem', border: '1px solid #E2E8F0' }}>
@@ -311,7 +286,6 @@ const Dashboard = () => {
                   Main
                 </button>
               </div>
-
               {/* Survey Card */}
               <div style={{ background: '#F8FAFC', borderRadius: '16px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '1rem', border: '1px solid #E2E8F0' }}>
                 <div style={{ minWidth: '60px', height: '60px', background: '#10B981', borderRadius: '12px', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white' }}>
@@ -331,7 +305,6 @@ const Dashboard = () => {
             </div>
           </div>
         )}
-
         {activeTab === 'Use' && (
           <div className="tab-content" style={{ padding: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
@@ -346,7 +319,6 @@ const Dashboard = () => {
                 Lihat Semua &rarr;
               </button>
             </div>
-
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '1.25rem' }}>
               {hotPromos.map((item, idx) => {
                 const cost = item.coin_cost ?? item.required_points ?? item.points ?? 200;
@@ -402,7 +374,6 @@ const Dashboard = () => {
                 );
               })}
             </div>
-
             <button 
               onClick={() => navigate('/redeem')}
               style={{ 
@@ -425,29 +396,6 @@ const Dashboard = () => {
         </div>
       </div>
       </div>
-
-      {/* QR Modal */}
-      {showQRModal && (
-        <div onClick={() => setShowQRModal(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
-          <div className="animate-fade-in" onClick={(e) => e.stopPropagation()} style={{ background: 'white', borderRadius: '24px', padding: '2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.25rem', fontWeight: 700 }}>QR Member</h3>
-            <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: '1rem', fontWeight: 600 }}>
-              {user?.rfid_tag_id ? `RFID: ${user.rfid_tag_id}` : (user?.memberCode ? `KODE: ${user.memberCode}` : `ID: ${user?.id || 'MEMBER'}`)}
-            </div>
-            <div style={{ background: '#F8FAFC', padding: '1.5rem', borderRadius: '16px', marginBottom: '1.5rem', border: '1px solid #E2E8F0', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <QrCode size={180} color="#1E293B" />
-              <span style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'monospace', letterSpacing: '1px' }}>
-                {user?.rfid_tag_id || user?.memberCode || user?.id || 'POINTLAB-001'}
-              </span>
-            </div>
-            <p style={{ margin: '0 0 1.5rem 0', fontSize: '0.85rem', color: '#64748B', textAlign: 'center', lineHeight: 1.5 }}>
-              Tunjukkan kode QR atau tap kartu RFID ini ke kasir WarmingUp untuk mengumpulkan poin dan mendapatkan diskon.
-            </p>
-            <button onClick={() => setShowQRModal(false)} style={{ width: '100%', padding: '0.85rem', background: '#1E293B', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Tutup</button>
-          </div>
-        </div>
-      )}
-
       {/* Voucher Detail Modal */}
       {selectedVoucher && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
@@ -461,12 +409,10 @@ const Dashboard = () => {
                 {selectedVoucher.icon}
               </div>
             </div>
-            
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', textAlign: 'center', fontSize: '1.25rem', fontWeight: 700 }}>{selectedVoucher.title}</h3>
             <p style={{ margin: '0 0 1.5rem 0', color: '#64748B', textAlign: 'center', fontSize: '0.85rem', lineHeight: 1.5 }}>
               Tukarkan poin Anda untuk mendapatkan voucher {selectedVoucher.type.toLowerCase()} ini. Syarat dan ketentuan berlaku.
             </p>
-            
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F8FAFC', padding: '1rem', borderRadius: '12px', marginBottom: '1.5rem', border: '1px solid #E2E8F0' }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748B' }}>Harga Poin</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: '#FF7A03', fontSize: '1rem', fontWeight: 700 }}>
@@ -476,7 +422,6 @@ const Dashboard = () => {
                 {selectedVoucher.points.toLocaleString('id-ID')}
               </div>
             </div>
-            
             <div style={{ display: 'flex', gap: '1rem' }}>
               <button onClick={() => setSelectedVoucher(null)} style={{ flex: 1, padding: '0.85rem', background: '#F1F5F9', color: '#475569', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Batal</button>
               <button disabled={selectedVoucher.disabled} onClick={() => { setSelectedVoucher(null); setShowToast(true); setTimeout(() => setShowToast(false), 3000); }} style={{ flex: 1, padding: '0.85rem', background: selectedVoucher.disabled ? '#E2E8F0' : 'linear-gradient(135deg, #FF7A03 0%, #FFA34D 100%)', color: selectedVoucher.disabled ? '#94A3B8' : 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: selectedVoucher.disabled ? 'not-allowed' : 'pointer', boxShadow: selectedVoucher.disabled ? 'none' : '0 4px 10px rgba(255, 122, 3, 0.3)' }}>Tukar</button>
@@ -484,12 +429,10 @@ const Dashboard = () => {
           </div>
         </div>
       )}
-
       {/* Success Modal Notification */}
       {showToast && (
         <div className="animate-fade-in" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', zIndex: 9999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem' }}>
           <div style={{ background: 'white', borderRadius: '28px', padding: '2.5rem 2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)' }}>
-            
             {/* Glowing Icon Container */}
             <div style={{ position: 'relative', marginBottom: '1.5rem' }}>
               <div style={{ position: 'absolute', inset: '-10px', background: '#10B981', borderRadius: '50%', filter: 'blur(15px)', opacity: 0.3 }}></div>
@@ -497,10 +440,8 @@ const Dashboard = () => {
                 <CheckCircle2 size={40} color="white" strokeWidth={2.5} />
               </div>
             </div>
-
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.4rem', fontWeight: 800, textAlign: 'center', letterSpacing: '-0.5px' }}>Redeem Berhasil!</h3>
             <p style={{ margin: '0 0 2rem 0', color: '#64748B', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>Voucher Anda telah aktif dan dapat dilihat pada halaman Riwayat.</p>
-            
             <button onClick={() => setShowToast(false)} style={{ width: '100%', padding: '0.9rem', background: '#F8FAFC', border: '1px solid #E2E8F0', color: '#334155', borderRadius: '14px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 2px 5px rgba(0,0,0,0.02)' }}>
               Lanjutkan
             </button>
@@ -510,5 +451,4 @@ const Dashboard = () => {
     </div>
   );
 };
-
 export default Dashboard;

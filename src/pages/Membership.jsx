@@ -2,17 +2,15 @@ import { Crown, CheckCircle2, ShieldCheck, Settings, LogOut, ChevronRight, Clock
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useUser } from '../context/UserContext';
-import ScannableCodeCard from '../components/ScannableCodeCard';
-
+import QRMemberModal from '../components/QRMemberModal';
 const Membership = () => {
   const navigate = useNavigate();
   const { user, points, tierInfo, updateProfile, updatePassword, uploadAvatar, logout } = useUser();
-  const [showQRModal, setShowQRModal] = useState(false);
+  const [showQR, setShowQR] = useState(false);
   const [showEditProfileModal, setShowEditProfileModal] = useState(false);
   const [showBenefitModal, setShowBenefitModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-  
   const [profileName, setProfileName] = useState('');
   const [profilePhone, setProfilePhone] = useState('');
   const [profileEmail, setProfileEmail] = useState('');
@@ -23,14 +21,12 @@ const Membership = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [passwordChangeAlert, setPasswordChangeAlert] = useState(false);
   const [showPasswordConfirmModal, setShowPasswordConfirmModal] = useState(false);
-
   // State untuk Edit Password
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordError, setPasswordError] = useState('');
-
   // Sinkronkan state lokal saat modal buka atau user berubah
   useEffect(() => {
     if (user) {
@@ -41,13 +37,11 @@ const Membership = () => {
       setProfileImage(user.avatar_url || null);
     }
   }, [user]);
-
   const handleImageChange = async (e) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       const previewUrl = URL.createObjectURL(file);
       setProfileImage(previewUrl);
-
       try {
         await uploadAvatar(file);
         setToastMessage('Foto profil berhasil diunggah!');
@@ -58,7 +52,6 @@ const Membership = () => {
       }
     }
   };
-
   const handleSaveProfile = async () => {
     // Validasi Password jika diisi
     if (password.trim() || confirmPassword.trim()) {
@@ -74,11 +67,9 @@ const Membership = () => {
       setShowPasswordConfirmModal(true);
       return;
     }
-
     // Jika tidak ada perubahan password, langsung simpan
     await executeSaveProfile();
   };
-
   const executeSaveProfile = async () => {
     setIsSaving(true);
     setShowPasswordConfirmModal(false);
@@ -90,12 +81,10 @@ const Membership = () => {
         email: profileEmail.trim(),
         nim: profileNim.trim(),
       });
-
       // 2. Jika password diisi, update password
       if (password.trim()) {
         await updatePassword(null, password.trim());
       }
-
       // Reset input password & error
       setPassword('');
       setConfirmPassword('');
@@ -110,30 +99,24 @@ const Membership = () => {
       setIsSaving(false);
     }
   };
-
   const handleCloseEditProfile = () => {
     setPassword('');
     setConfirmPassword('');
     setPasswordError('');
     setShowEditProfileModal(false);
   };
-
   const handleLogout = () => {
     setShowLogoutConfirm(true);
   };
-
   const confirmLogout = () => {
     logout();
     setShowLogoutConfirm(false);
     window.location.href = '/auth';
   };
-
   const displayName = profileName || user?.nama || user?.name || 'Member PointLab';
   const displayPhone = profilePhone || user?.phone || user?.telp || '-';
-
   return (
     <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
-      
       {/* Header Profile Area */}
       <div style={{ padding: '2rem 1.5rem 1rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -156,7 +139,6 @@ const Membership = () => {
           <Settings size={20} color="white" />
         </div>
       </div>
-
       {/* Floating Membership Card */}
       <div style={{ padding: '1rem 1.5rem', flexShrink: 0, position: 'relative', zIndex: 10 }}>
         <div style={{ 
@@ -175,7 +157,6 @@ const Membership = () => {
           <div style={{ position: 'absolute', right: '-10%', top: '-20%', opacity: 0.15 }}>
             <Crown size={180} color="white" />
           </div>
-          
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 1 }}>
             <div>
               <span style={{ background: 'rgba(255,255,255,0.25)', padding: '0.3rem 0.75rem', borderRadius: '99px', fontSize: '0.7rem', fontWeight: 700, color: 'white', letterSpacing: '1px', textTransform: 'uppercase' }}>
@@ -187,7 +168,6 @@ const Membership = () => {
               <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: 'white' }}>{points.toLocaleString('id-ID')}</h2>
             </div>
           </div>
-
           <div style={{ position: 'relative', zIndex: 1, marginTop: '2rem' }}>
             <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', fontWeight: 500 }}>
               {tierInfo.id === 3 ? 'Tingkat Keanggotaan Tertinggi!' : `Progress ke ${tierInfo.nextTier}`}
@@ -201,7 +181,6 @@ const Membership = () => {
           </div>
         </div>
       </div>
-
       {/* Bottom White Area Wrapper */}
       <div style={{ display: 'flex', flexDirection: 'column', position: 'relative', flex: 1, marginTop: '-50px' }}>
         <div style={{ 
@@ -214,10 +193,9 @@ const Membership = () => {
           flex: 1,
           boxShadow: '0 -10px 40px rgba(0,0,0,0.05)'
         }}>
-          
           {/* Quick Actions */}
           <div style={{ padding: '0 1.5rem', marginBottom: '2.5rem', display: 'flex', gap: '1rem' }}>
-             <div onClick={() => setShowQRModal(true)} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', transition: 'transform 0.2s' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
+             <div onClick={() => setShowQR(true)} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', transition: 'transform 0.2s' }} onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'} onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}>
                <div style={{ width: '56px', height: '56px', borderRadius: '18px', background: '#F8FAFC', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#3B82F6', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
                  <QrCode size={26} />
                </div>
@@ -236,11 +214,9 @@ const Membership = () => {
                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1E293B' }}>Member Benefit</span>
              </div>
           </div>
-
           {/* Settings Menu List */}
           <div style={{ padding: '0 1.5rem' }}>
             <h3 style={{ margin: '0 0 1.25rem 0', fontSize: '1.1rem', color: '#1E293B', fontWeight: 700 }}>Akun & Keamanan</h3>
-            
             <div style={{ background: '#FFFFFF', border: '1px solid #F1F5F9', borderRadius: '20px', padding: '0.5rem', boxShadow: '0 4px 15px rgba(0,0,0,0.02)' }}>
               {[
                 { icon: <Settings size={20} />, label: 'Pengaturan Profil', color: '#3B82F6' },
@@ -282,35 +258,15 @@ const Membership = () => {
               ))}
             </div>
           </div>
-          
         </div>
       </div>
-
-      {/* QR & Barcode Modal */}
-      {showQRModal && (
-        <div onClick={() => setShowQRModal(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
-          <div className="animate-fade-in" onClick={(e) => e.stopPropagation()} style={{ background: 'white', borderRadius: '24px', padding: '1.75rem', width: '100%', maxWidth: '340px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
-            <h3 style={{ margin: '0 0 0.35rem 0', color: '#1E293B', fontSize: '1.2rem', fontWeight: 700 }}>QR &amp; Barcode Member</h3>
-            <div style={{ fontSize: '0.8rem', color: '#64748B', marginBottom: '1rem', fontWeight: 600 }}>
-              {user?.memberCode ? `KODE: ${user.memberCode}` : (user?.rfid_tag_id ? `RFID: ${user.rfid_tag_id}` : `ID: ${user?.id || 'MEMBER'}`)}
-            </div>
-            <div style={{ width: '100%', marginBottom: '1.25rem' }}>
-              <ScannableCodeCard value={user?.memberCode || user?.rfid_tag_id || user?.id || 'POINTLAB-001'} />
-            </div>
-            <p style={{ margin: '0 0 1.25rem 0', fontSize: '0.82rem', color: '#64748B', textAlign: 'center', lineHeight: 1.5 }}>
-              Tunjukkan QR Code atau Barcode ini (atau tap kartu RFID) ke kasir WarmingUp untuk mengumpulkan poin dan memakai voucher.
-            </p>
-            <button onClick={() => setShowQRModal(false)} style={{ width: '100%', padding: '0.85rem', background: '#1E293B', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Tutup</button>
-          </div>
-        </div>
-      )}
+      <QRMemberModal open={showQR} onClose={() => setShowQR(false)} />
 
       {/* Edit Profile Modal */}
       {showEditProfileModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.65)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(5px)' }}>
           <div className="animate-fade-in" style={{ background: 'white', borderRadius: '24px', padding: '1.75rem', width: '100%', maxWidth: '340px', maxHeight: '90vh', overflowY: 'auto', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
             <h3 style={{ margin: '0 0 1.25rem 0', color: '#1E293B', textAlign: 'center', fontSize: '1.25rem', fontWeight: 700 }}>Edit Profil</h3>
-            
             {/* Edit Profile Picture */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ position: 'relative', width: '76px', height: '76px', marginBottom: '0.5rem' }}>
@@ -328,31 +284,26 @@ const Membership = () => {
               </div>
               <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Ubah Foto Profil</span>
             </div>
-
             {/* Nama Lengkap */}
             <div style={{ marginBottom: '1rem' }}>
               <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>Nama Lengkap</label>
               <input type="text" value={profileName} onChange={(e) => setProfileName(e.target.value)} style={{ width: '100%', padding: '0.75rem 0.85rem', borderRadius: '12px', border: '1px solid #E2E8F0', outline: 'none', boxSizing: 'border-box', fontSize: '0.9rem', color: '#1E293B' }} />
             </div>
-
             {/* Email */}
             <div style={{ marginBottom: '1rem' }}>
               <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>Email</label>
               <input type="email" value={profileEmail} onChange={(e) => setProfileEmail(e.target.value)} style={{ width: '100%', padding: '0.75rem 0.85rem', borderRadius: '12px', border: '1px solid #E2E8F0', outline: 'none', boxSizing: 'border-box', fontSize: '0.9rem', color: '#1E293B' }} />
             </div>
-
             {/* NIM */}
             <div style={{ marginBottom: '1rem' }}>
               <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>NIM / NIP / No. Identitas</label>
               <input type="text" value={profileNim} onChange={(e) => setProfileNim(e.target.value)} style={{ width: '100%', padding: '0.75rem 0.85rem', borderRadius: '12px', border: '1px solid #E2E8F0', outline: 'none', boxSizing: 'border-box', fontSize: '0.9rem', color: '#1E293B' }} />
             </div>
-
             {/* Nomor Telepon */}
             <div style={{ marginBottom: '1.25rem' }}>
               <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.8rem', color: '#64748B', fontWeight: 600 }}>Nomor Telepon</label>
               <input type="tel" value={profilePhone} onChange={(e) => setProfilePhone(e.target.value)} style={{ width: '100%', padding: '0.75rem 0.85rem', borderRadius: '12px', border: '1px solid #E2E8F0', outline: 'none', boxSizing: 'border-box', fontSize: '0.9rem', color: '#1E293B' }} />
             </div>
-
             {/* Kolom Edit Password */}
             <div style={{ borderTop: '1px solid #F1F5F9', paddingTop: '1rem', marginBottom: '1.5rem' }}>
               {password.trim() && (
@@ -368,7 +319,6 @@ const Membership = () => {
               <p style={{ margin: '0 0 0.85rem 0', fontSize: '0.72rem', color: '#94A3B8', lineHeight: 1.4 }}>
                 Kosongkan jika tidak ingin mengubah password akun Anda.
               </p>
-
               {/* Password Baru */}
               <div style={{ marginBottom: '0.75rem' }}>
                 <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.78rem', color: '#64748B', fontWeight: 500 }}>Password Baru</label>
@@ -389,7 +339,6 @@ const Membership = () => {
                   </button>
                 </div>
               </div>
-
               {/* Konfirmasi Password Baru */}
               <div style={{ marginBottom: '0.25rem' }}>
                 <label style={{ display: 'block', marginBottom: '0.35rem', fontSize: '0.78rem', color: '#64748B', fontWeight: 500 }}>Konfirmasi Password Baru</label>
@@ -410,14 +359,12 @@ const Membership = () => {
                   </button>
                 </div>
               </div>
-
               {passwordError && (
                 <p style={{ margin: '0.4rem 0 0 0', color: '#EF4444', fontSize: '0.75rem', fontWeight: 600 }}>
                   {passwordError}
                 </p>
               )}
             </div>
-
             <div style={{ display: 'flex', gap: '0.75rem' }}>
               <button onClick={handleCloseEditProfile} style={{ flex: 1, padding: '0.8rem', background: '#F1F5F9', color: '#64748B', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer' }}>Batal</button>
               <button disabled={isSaving} onClick={handleSaveProfile} style={{ flex: 1, padding: '0.8rem', background: '#3B82F6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.9rem', cursor: isSaving ? 'not-allowed' : 'pointer', boxShadow: '0 4px 10px rgba(59, 130, 246, 0.3)', opacity: isSaving ? 0.7 : 1 }}>
@@ -427,13 +374,11 @@ const Membership = () => {
           </div>
         </div>
       )}
-
       {/* Benefit Modal */}
       {showBenefitModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
           <div className="animate-fade-in" style={{ background: 'white', borderRadius: '24px', padding: '2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
             <h3 style={{ margin: '0 0 1.5rem 0', color: '#1E293B', textAlign: 'center', fontSize: '1.25rem', fontWeight: 700 }}>Member Benefit</h3>
-            
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', background: `linear-gradient(135deg, ${tierInfo.colors.secondary} 0%, ${tierInfo.colors.secondaryGrad} 100%)`, padding: '1rem', borderRadius: '16px' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '14px', background: tierInfo.colors.primary, color: 'white', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: `0 4px 10px ${tierInfo.colors.primary}40` }}><Star size={28}/></div>
               <div>
@@ -441,7 +386,6 @@ const Membership = () => {
                 <p style={{ margin: 0, fontSize: '0.8rem', color: tierInfo.colors.textLight, fontWeight: 600 }}>{tierInfo.id === 3 ? 'Tier Tertinggi' : 'Tier Anda Saat Ini'}</p>
               </div>
             </div>
-            
             <h5 style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: '#1E293B', fontWeight: 700 }}>{tierInfo.id === 3 ? 'Member Benefit Eksklusif Tier Ini:' : 'Member Benefit Tier Ini:'}</h5>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.75rem' }}>
               {tierInfo.benefits.map((benefit, idx) => (
@@ -451,19 +395,16 @@ const Membership = () => {
                 </div>
               ))}
             </div>
-
             <button onClick={() => setShowBenefitModal(false)} style={{ width: '100%', padding: '0.85rem', background: '#1E293B', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Tutup</button>
           </div>
         </div>
       )}
-
       {/* Help Modal */}
       {showHelpModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 100, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
           <div className="animate-fade-in" style={{ background: 'white', borderRadius: '24px', padding: '2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', textAlign: 'center', fontSize: '1.25rem', fontWeight: 700 }}>Pusat Bantuan</h3>
             <p style={{ margin: '0 0 1.5rem 0', color: '#64748B', textAlign: 'center', fontSize: '0.85rem', lineHeight: 1.5 }}>Butuh bantuan terkait poin, reward, pesanan kantin, atau akun?</p>
-            
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem' }}>
               {/* WhatsApp Contact */}
               <a href="https://wa.me/6281374881250" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
@@ -479,7 +420,6 @@ const Membership = () => {
                   </div>
                 </div>
               </a>
-
               {/* Instagram Contact */}
               <a href="https://instagram.com/ngolabcafe" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: '#FFF1F2', padding: '1rem', borderRadius: '16px', border: '1px solid #FFE4E6' }}>
@@ -495,12 +435,10 @@ const Membership = () => {
                 </div>
               </a>
             </div>
-
             <button onClick={() => setShowHelpModal(false)} style={{ width: '100%', padding: '0.85rem', background: '#F1F5F9', color: '#475569', border: 'none', borderRadius: '12px', fontWeight: 600, fontSize: '0.95rem', cursor: 'pointer' }}>Kembali</button>
           </div>
         </div>
       )}
-
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 9999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(5px)' }} onClick={() => setShowLogoutConfirm(false)}>
@@ -508,14 +446,12 @@ const Membership = () => {
             <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: '#FEF2F2', display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#EF4444', marginBottom: '1rem' }}>
               <AlertTriangle size={30} />
             </div>
-            
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.25rem', fontWeight: 700, textAlign: 'center' }}>
               Keluar Akun?
             </h3>
             <p style={{ margin: '0 0 2rem 0', color: '#64748B', fontSize: '0.875rem', textAlign: 'center', lineHeight: 1.5 }}>
               Apakah Anda yakin ingin keluar dari aplikasi PointLab?
             </p>
-
             <div style={{ display: 'flex', width: '100%', gap: '0.75rem' }}>
               <button 
                 onClick={() => setShowLogoutConfirm(false)}
@@ -533,7 +469,6 @@ const Membership = () => {
           </div>
         </div>
       )}
-
       {/* Password Change Confirmation Modal */}
       {showPasswordConfirmModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.65)', zIndex: 110, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', backdropFilter: 'blur(4px)' }}>
@@ -563,22 +498,18 @@ const Membership = () => {
           </div>
         </div>
       )}
-
       {/* Success Modal Notification */}
       {showToast && (
         <div className="animate-fade-in" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(15, 23, 42, 0.75)', backdropFilter: 'blur(8px)', zIndex: 9999, display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.5rem' }}>
           <div style={{ background: 'white', borderRadius: '28px', padding: '2.5rem 2rem', width: '100%', maxWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)' }}>
-            
             <div style={{ position: 'relative', marginBottom: '1.5rem' }}>
               <div style={{ position: 'absolute', inset: '-10px', background: '#10B981', borderRadius: '50%', filter: 'blur(15px)', opacity: 0.3 }}></div>
               <div style={{ position: 'relative', width: '80px', height: '80px', background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: '0 10px 25px rgba(16, 185, 129, 0.4)' }}>
                 <CheckCircle2 size={40} color="white" strokeWidth={2.5} />
               </div>
             </div>
-
             <h3 style={{ margin: '0 0 0.5rem 0', color: '#1E293B', fontSize: '1.4rem', fontWeight: 800, textAlign: 'center', letterSpacing: '-0.5px' }}>Berhasil!</h3>
             <p style={{ margin: '0 0 2rem 0', color: '#64748B', fontSize: '0.85rem', textAlign: 'center', lineHeight: 1.5 }}>{toastMessage}</p>
-            
             <button onClick={() => setShowToast(false)} style={{ width: '100%', padding: '0.9rem', background: '#F8FAFC', border: '1px solid #E2E8F0', color: '#334155', borderRadius: '14px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 2px 5px rgba(0,0,0,0.02)' }}>
               Tutup
             </button>
@@ -588,5 +519,4 @@ const Membership = () => {
     </div>
   );
 };
-
 export default Membership;
