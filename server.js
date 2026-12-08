@@ -22,6 +22,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 // Rate limiter untuk rute autentikasi
@@ -87,6 +88,62 @@ app.get('/api/health', (req, res) => {
 
 // 1. Rate limiter pada endpoint autentikasi
 app.use(['/api/auth/login', '/api/auth/register', '/api/auth/forgot-password', '/auth/login', '/auth/register'], authLimiter);
+
+// 1b. Safety-net proxy untuk endpoint OTP/Reset Password ke backend utama (backend_ngolab)
+const rawUpstream = (process.env.BACKEND_API_URL || process.env.VITE_API_BASE_URL || 'https://geasteats.ngolab.online')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '');
+const UPSTREAM_BACKEND = /point\.ngolab\.online/i.test(rawUpstream)
+  ? 'https://geasteats.ngolab.online'
+  : rawUpstream;
+
+const OTP_PROXY_PREFIXES = [
+  '/api/auth/register-otp',
+  '/api/auth/verify-email',
+  '/api/auth/reset-password',
+  '/api/auth/forgot-password',
+  '/auth/register-otp',
+  '/auth/verify-email',
+  '/auth/reset-password',
+  '/auth/forgot-password',
+];
+
+app.use(async (req, res, next) => {
+  const matched = OTP_PROXY_PREFIXES.some((prefix) => req.path === prefix || req.path.startsWith(`${prefix}/`));
+  if (!matched) {
+    return next();
+  }
+
+  try {
+    const normalizedPath = req.url.startsWith('/api/') ? req.url : `/api${req.url.startsWith('/') ? req.url : `/${req.url}`}`;
+    const targetUrl = `${UPSTREAM_BACKEND}${normalizedPath}`;
+    const forwardHeaders = {
+      'Content-Type': req.get('content-type') || 'application/json',
+    };
+    if (req.headers.authorization) {
+      forwardHeaders.Authorization = req.headers.authorization;
+    }
+
+    const fetchOptions = {
+      method: req.method,
+      headers: forwardHeaders,
+    };
+    if (!['GET', 'HEAD'].includes(req.method.toUpperCase()) && req.body !== undefined) {
+      fetchOptions.body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
+    }
+
+    const upstreamRes = await fetch(targetUrl, fetchOptions);
+    const contentType = upstreamRes.headers.get('content-type') || 'application/json';
+    const rawBody = await upstreamRes.text();
+    res.status(upstreamRes.status).type(contentType).send(rawBody);
+  } catch (proxyErr) {
+    console.error('❌ [Auth OTP Proxy Error]', proxyErr?.message || proxyErr);
+    return res.status(502).json({
+      error: 'Bad Gateway',
+      message: 'Gagal meneruskan permintaan autentikasi ke server backend utama.',
+    });
+  }
+});
 
 // 2. Lapisan API MVC (Mendukung /api/api/*, /api/*, dan Path Gateway Kroombox)
 app.use('/api/api', apiRoutes);
