@@ -46,8 +46,8 @@ const Dashboard = () => {
   }, [activeTab]);
   return (
     <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
-      <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', flexShrink: 0 }}>
-        {/* Tiering Card */}
+      <div style={{ padding: '1.5rem 1.5rem 1.5rem 1.5rem', flexShrink: 0 }}>
+              {/* Tiering Card */}
         <div style={{ 
             background: 'linear-gradient(135deg, #FFFDF0 0%, #FFFFFF 100%)', 
             borderRadius: '24px', 
