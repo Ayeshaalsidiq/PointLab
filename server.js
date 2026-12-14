@@ -102,10 +102,12 @@ const OTP_PROXY_PREFIXES = [
   '/api/auth/verify-email',
   '/api/auth/reset-password',
   '/api/auth/forgot-password',
+  '/api/users/profile',
   '/auth/register-otp',
   '/auth/verify-email',
   '/auth/reset-password',
   '/auth/forgot-password',
+  '/users/profile',
 ];
 
 app.use(async (req, res, next) => {

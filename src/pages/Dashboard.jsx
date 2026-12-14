@@ -1,4 +1,4 @@
-import { Trophy, Zap, MessageCircle, ShoppingBag, Coffee, Gamepad2, Ticket, Gift, History, Crown, CheckCircle2 } from 'lucide-react';
+import { Trophy, Zap, MessageCircle, ShoppingBag, Coffee, Gamepad2, Ticket, Gift, History, Crown, CheckCircle2, MailWarning, UtensilsCrossed } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
@@ -47,6 +47,63 @@ const Dashboard = () => {
   return (
     <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
       <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', flexShrink: 0 }}>
+        {user && !user.email_verified_at && (
+          <div
+            style={{
+              background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%)',
+              border: '1px solid #F59E0B',
+              borderRadius: '18px',
+              padding: '0.9rem 1.1rem',
+              marginBottom: '1rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#92400E', fontSize: '0.8rem', lineHeight: 1.4 }}>
+              <MailWarning size={18} style={{ color: '#D97706', flexShrink: 0 }} />
+              <span>
+                Email belum terverifikasi. Verifikasi sekarang untuk klaim <strong>+100 Welcome Points</strong> & aktifkan fitur tukar poin!
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button
+                type="button"
+                onClick={() => navigate('/menu')}
+                style={{
+                  background: '#FFFFFF',
+                  color: '#92400E',
+                  border: '1px solid #F59E0B',
+                  borderRadius: '10px',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Lihat Menu
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/verify-email')}
+                style={{
+                  background: '#D97706',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '0.45rem 0.85rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Verifikasi OTP
+              </button>
+            </div>
+          </div>
+        )}
         {/* Tiering Card */}
         <div style={{ 
             background: 'linear-gradient(135deg, #FFFDF0 0%, #FFFFFF 100%)', 
@@ -386,10 +443,33 @@ const Dashboard = () => {
                 fontWeight: 700, 
                 cursor: 'pointer',
                 fontSize: '0.85rem',
-                textAlign: 'center'
+                textAlign: 'center',
+                marginBottom: '0.75rem'
               }}
             >
               Buka Katalog Lengkap Voucher Hadiah &rarr;
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/menu')}
+              style={{
+                width: '100%',
+                padding: '0.85rem',
+                background: 'linear-gradient(135deg, #1A1B27 0%, #334155 100%)',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '12px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                fontSize: '0.85rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.5rem',
+              }}
+            >
+              <UtensilsCrossed size={16} />
+              Lihat Daftar Menu & Produk Outlet &rarr;
             </button>
           </div>
         )}

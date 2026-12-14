@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode } from 'lucide-react';
+import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode, UtensilsCrossed } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import QRMemberModal from './QRMemberModal';
 const Sidebar = () => {
@@ -31,6 +31,10 @@ const Sidebar = () => {
           <NavLink to="/dashboard" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
             <LayoutGrid size={22} strokeWidth={1.5} />
             <span>Beranda</span>
+          </NavLink>
+          <NavLink to="/menu" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+            <UtensilsCrossed size={22} strokeWidth={1.5} />
+            <span>Menu</span>
           </NavLink>
           <NavLink to="/promo" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
             <Tag size={22} strokeWidth={1.5} />

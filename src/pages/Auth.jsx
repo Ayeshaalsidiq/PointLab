@@ -18,8 +18,8 @@ import {
 } from 'lucide-react';
 import logoNgolab from '../assets/logo-ngolab.png';
 import { useUser } from '../context/UserContext';
-import { api } from '../services/api';
-import { buildReturnUrl, isAllowedRedirect, readModeParam, readRedirectParam } from '../lib/ssoRedirect';
+import { api, getStoredToken } from '../services/api';
+import { buildReturnUrl, clearPromptParamFromUrl, isAllowedRedirect, readModeParam, readRedirectParam } from '../lib/ssoRedirect';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(() => readModeParam() !== 'register');
@@ -50,6 +50,12 @@ const Auth = () => {
 
   const navigate = useNavigate();
   const { login, verifyRegisterOtp } = useUser();
+
+  useEffect(() => {
+    if (!getStoredToken()) {
+      clearPromptParamFromUrl();
+    }
+  }, []);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -139,6 +145,7 @@ const Auth = () => {
 
     setIsSubmitting(true);
     setErrorMessage('');
+    clearPromptParamFromUrl();
     try {
       const res = await verifyRegisterOtp({
         email: email.trim().toLowerCase(),
@@ -170,6 +177,7 @@ const Auth = () => {
         return;
       }
       setIsSubmitting(true);
+      clearPromptParamFromUrl();
       try {
         const res = await login(identifier.trim(), password);
         if (returnToPartnerApp(res && res.token)) return;
