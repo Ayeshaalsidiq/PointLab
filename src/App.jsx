@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { UserProvider, useUser } from './context/UserContext';
 import { getStoredToken } from './services/api';
-import { buildReturnUrl, isAllowedRedirect, readPromptParam, readRedirectParam } from './lib/ssoRedirect';
+import { buildReturnUrl, clearPromptParamFromUrl, isAllowedRedirect, readPromptParam, readRedirectParam } from './lib/ssoRedirect';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
@@ -17,6 +17,8 @@ import AIChat from './pages/AIChat';
 import ChatBubble from './components/ChatBubble';
 import ForgotPassword from './pages/ForgotPassword';
 import Feedback from './pages/Feedback';
+import VerifyEmail from './pages/VerifyEmail';
+import Menu from './pages/Menu';
 
 /**
  * Route Guard untuk halaman terproteksi.
@@ -55,7 +57,11 @@ const SsoReturn = ({ token }) => {
  */
 const PromptLogin = ({ children }) => {
   const { logout } = useUser();
+  const handledRef = useRef(false);
   useEffect(() => {
+    if (handledRef.current) return;
+    handledRef.current = true;
+    clearPromptParamFromUrl();
     logout();
   }, [logout]);
   return <>{children}</>;
@@ -94,9 +100,10 @@ const AppContent = () => {
   const isAuthenticated = Boolean(token || getStoredToken());
   const isAuthPage = location.pathname === '/auth';
   const isForgotPasswordPage = location.pathname === '/forgot-password';
+  const isVerifyEmailPage = location.pathname === '/verify-email';
   const isFeedbackPage = location.pathname === '/feedback';
   
-  if (isAuthPage || isForgotPasswordPage) {
+  if (isAuthPage || isForgotPasswordPage || isVerifyEmailPage) {
     return (
       <Routes location={location}>
         <Route path="/auth" element={
@@ -105,6 +112,7 @@ const AppContent = () => {
           </PublicOnlyRoute>
         } />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
       </Routes>
     );
   }
@@ -119,11 +127,12 @@ const AppContent = () => {
       {(!['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) && !location.pathname.startsWith('/promo/')) && <Sidebar />}
       <div className="main-content" style={(['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/')) ? { marginLeft: 0, paddingBottom: 0 } : {}}>
         <div className="content-wrapper" style={{ flex: 1, display: 'flex', flexDirection: 'column', width: '100%' }}>
-          {(!['/promo', '/redeem', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) && !location.pathname.startsWith('/promo/')) && <Header />}
+          {(!['/promo', '/redeem', '/menu', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) && !location.pathname.startsWith('/promo/')) && <Header />}
           <div key={location.pathname} className="animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, width: '100%' }}>
             <Routes location={location}>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+              <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
               <Route path="/promo" element={<ProtectedRoute><Promo /></ProtectedRoute>} />
               <Route path="/promo/:id" element={<ProtectedRoute><PromoDetail /></ProtectedRoute>} />
               <Route path="/redeem" element={<ProtectedRoute><Redeem /></ProtectedRoute>} />
@@ -132,14 +141,15 @@ const AppContent = () => {
               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
               <Route path="/chat" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
               <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
         </div>
       </div>
       
-      {/* Floating Chat Bubble for Dashboard, Redeem, Promo, and Membership */}
-      {['/dashboard', '/redeem', '/promo', '/membership'].includes(location.pathname) && <ChatBubble />}
+      {/* Floating Chat Bubble for Dashboard, Menu, Redeem, Promo, and Membership */}
+      {['/dashboard', '/menu', '/redeem', '/promo', '/membership'].includes(location.pathname) && <ChatBubble />}
     </div>
   );
 };

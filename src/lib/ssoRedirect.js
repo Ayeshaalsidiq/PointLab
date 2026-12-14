@@ -50,6 +50,20 @@ export function readPromptParam(search = currentSearch()) {
   }
 }
 
+export function clearPromptParamFromUrl() {
+  if (typeof window === 'undefined' || !window.location) return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('prompt')) return;
+    params.delete('prompt');
+    const nextSearch = params.toString();
+    const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash || ''}`;
+    window.history.replaceState(null, '', cleanUrl);
+  } catch {
+    // Abaikan error history API
+  }
+}
+
 export function isAllowedRedirect(url) {
   if (!url || typeof url !== 'string') return false;
   let parsed;
