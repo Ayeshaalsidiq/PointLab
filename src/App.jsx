@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { UserProvider, useUser } from './context/UserContext';
 import { getStoredToken } from './services/api';
-import { buildReturnUrl, isAllowedRedirect, readPromptParam, readRedirectParam } from './lib/ssoRedirect';
+import { buildReturnUrl, clearPromptParamFromUrl, isAllowedRedirect, readPromptParam, readRedirectParam } from './lib/ssoRedirect';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
@@ -17,6 +17,7 @@ import AIChat from './pages/AIChat';
 import ChatBubble from './components/ChatBubble';
 import ForgotPassword from './pages/ForgotPassword';
 import Feedback from './pages/Feedback';
+import VerifyEmail from './pages/VerifyEmail';
 
 /**
  * Route Guard untuk halaman terproteksi.
@@ -55,7 +56,11 @@ const SsoReturn = ({ token }) => {
  */
 const PromptLogin = ({ children }) => {
   const { logout } = useUser();
+  const handledRef = useRef(false);
   useEffect(() => {
+    if (handledRef.current) return;
+    handledRef.current = true;
+    clearPromptParamFromUrl();
     logout();
   }, [logout]);
   return <>{children}</>;
@@ -95,9 +100,10 @@ const AppContent = () => {
   const isAuthPage = location.pathname === '/auth';
   const isForgotPasswordPage = location.pathname === '/forgot-password';
   const isFullScreenPage = ['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
-  const isNoGlobalHeaderPage = ['/redeem', '/menu', '/profile', '/membership', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+  const isNoGlobalHeaderPage = ['/redeem', '/menu', '/profile', '/membership', '/verify-email', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+  const isVerifyEmailPage = location.pathname === '/verify-email';
 
-  if (isAuthPage || isForgotPasswordPage) {
+  if (isAuthPage || isForgotPasswordPage || isVerifyEmailPage) {
     return (
       <Routes location={location}>
         <Route path="/auth" element={
@@ -106,6 +112,7 @@ const AppContent = () => {
           </PublicOnlyRoute>
         } />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
       </Routes>
     );
   }
@@ -126,6 +133,7 @@ const AppContent = () => {
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
+
               <Route path="/redeem" element={<ProtectedRoute><Redeem /></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><Membership /></ProtectedRoute>} />
               <Route path="/membership" element={<Navigate to="/profile" replace />} />
@@ -135,13 +143,12 @@ const AppContent = () => {
               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
               <Route path="/chat" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
               <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </div>
         </div>
       </div>
-
-      {/* Floating Chat Bubble for Dashboard, Redeem, Menu, and Profile */}
       {['/dashboard', '/redeem', '/menu', '/profile'].includes(location.pathname) && <ChatBubble />}
     </div>
   );

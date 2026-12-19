@@ -21,7 +21,8 @@ const Redeem = () => {
   const [claimError, setClaimError] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const { points, promos, redeemedVouchers, redeemPromo, claimCode } = useUser();
+  const { user, points, promos, redeemedVouchers, redeemPromo, claimCode } = useUser();
+  const isUnverified = Boolean(user && !user.email_verified_at);
 
   // Tab dibaca dari query string agar /promo dan tautan luar bisa membuka tab Voucher Saya langsung.
   const activeTab = searchParams.get('tab') === 'voucher' ? 'voucher' : 'redeem';
@@ -53,6 +54,12 @@ const Redeem = () => {
 
   const handleRedeem = async () => {
     if (!selectedVoucher) return;
+
+    if (isUnverified) {
+      alert('Verifikasi email Anda terlebih dahulu melalui OTP untuk mengaktifkan penukaran poin & klaim +100 Welcome Points.');
+      navigate('/verify-email');
+      return;
+    }
 
     if (points < selectedVoucher.points) {
       alert('Poin Anda tidak mencukupi untuk menukarkan voucher ini.');
@@ -107,6 +114,45 @@ const Redeem = () => {
           Tukar Poin & Promo
         </h1>
 
+        {isUnverified && (
+          <div
+            style={{
+              background: '#FFFBEB',
+              border: '1px solid #F59E0B',
+              borderRadius: '16px',
+              padding: '0.9rem 1rem',
+              marginBottom: '1rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: '#92400E', fontSize: '0.8rem', lineHeight: 1.4 }}>
+              <AlertCircle size={18} style={{ color: '#D97706', flexShrink: 0 }} />
+              <span>
+                Email belum terverifikasi. Verifikasi OTP dulu untuk mengaktifkan tukar poin & bonus <strong>+100 poin</strong>.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/verify-email')}
+              style={{
+                background: '#D97706',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '0.45rem 0.85rem',
+                fontSize: '0.76rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Verifikasi Sekarang
+            </button>
+          </div>
+        )}
         {/* Points Summary Card */}
         <div style={{
           background: 'linear-gradient(135deg, #1A1B27 0%, #333A4A 100%)',

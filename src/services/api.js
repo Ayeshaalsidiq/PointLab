@@ -141,10 +141,15 @@ export const api = {
     });
   },
 
-  async confirmVerifyEmailOtp({ email, otp }) {
+  async confirmVerifyEmailOtp({ email, otp, newPassword, new_password }) {
+    const body = { email, otp };
+    const resolvedNewPassword = newPassword || new_password;
+    if (resolvedNewPassword) {
+      body.new_password = resolvedNewPassword;
+    }
     return await apiRequest('/api/auth/verify-email/confirm', {
       method: 'POST',
-      body: JSON.stringify({ email, otp }),
+      body: JSON.stringify(body),
     });
   },
 
@@ -383,6 +388,23 @@ export const api = {
   // ==========================================
   async getMenus() {
     return await apiRequest('/api/menus');
+  },
+
+  async getOutletMenus(outlet = 'ngolab') {
+    const cleanOutlet = String(outlet || '').toLowerCase() === 'coworking' ? 'coworking' : 'ngolab';
+    try {
+      const data = await apiRequest(`/api/menu?outlet=${encodeURIComponent(cleanOutlet)}`);
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data?.data)) return data.data;
+      if (Array.isArray(data?.menus)) return data.menus;
+    } catch {
+      // Fallback ke /api/menus bila /api/menu belum tersedia
+    }
+    const fallback = await apiRequest('/api/menus');
+    if (Array.isArray(fallback)) return fallback;
+    if (Array.isArray(fallback?.data)) return fallback.data;
+    if (Array.isArray(fallback?.menus)) return fallback.menus;
+    return [];
   },
 
   async getMyOrders() {

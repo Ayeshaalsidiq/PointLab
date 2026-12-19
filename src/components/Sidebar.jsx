@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutGrid, Menu as MenuIcon, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode } from 'lucide-react';
+import { LayoutGrid, UtensilsCrossed, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import QRMemberModal from './QRMemberModal';
 const Sidebar = () => {
@@ -34,7 +34,7 @@ const Sidebar = () => {
             <span>Beranda</span>
           </NavLink>
           <NavLink to="/menu" className={navLinkClass}>
-            <MenuIcon size={22} strokeWidth={1.5} />
+            <UtensilsCrossed size={22} strokeWidth={1.5} />
             <span>Menu</span>
           </NavLink>
           {/* QR Member — menu biasa rata kiri di desktop, floating di tengah pada mobile */}
