@@ -7,7 +7,7 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
 import Redeem from './pages/Redeem';
-import Promo from './pages/Promo';
+import Menu from './pages/Menu';
 import PromoDetail from './pages/PromoDetail';
 import Membership from './pages/Membership';
 import Auth from './pages/Auth';
@@ -94,8 +94,9 @@ const AppContent = () => {
   const isAuthenticated = Boolean(token || getStoredToken());
   const isAuthPage = location.pathname === '/auth';
   const isForgotPasswordPage = location.pathname === '/forgot-password';
-  const isFeedbackPage = location.pathname === '/feedback';
-  
+  const isFullScreenPage = ['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+  const isNoGlobalHeaderPage = ['/redeem', '/menu', '/profile', '/membership', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+
   if (isAuthPage || isForgotPasswordPage) {
     return (
       <Routes location={location}>
@@ -116,18 +117,20 @@ const AppContent = () => {
 
   return (
     <div className="app-container">
-      {(!['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) && !location.pathname.startsWith('/promo/')) && <Sidebar />}
-      <div className="main-content" style={(['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/')) ? { marginLeft: 0, paddingBottom: 0 } : {}}>
+      {!isFullScreenPage && <Sidebar />}
+      <div className="main-content" style={isFullScreenPage ? { marginLeft: 0, paddingBottom: 0 } : {}}>
         <div className="content-wrapper" style={{ flex: 1, display: 'flex', flexDirection: 'column', width: '100%' }}>
-          {(!['/promo', '/redeem', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) && !location.pathname.startsWith('/promo/')) && <Header />}
+          {!isNoGlobalHeaderPage && <Header />}
           <div key={location.pathname} className="animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, width: '100%' }}>
             <Routes location={location}>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-              <Route path="/promo" element={<ProtectedRoute><Promo /></ProtectedRoute>} />
-              <Route path="/promo/:id" element={<ProtectedRoute><PromoDetail /></ProtectedRoute>} />
+              <Route path="/menu" element={<ProtectedRoute><Menu /></ProtectedRoute>} />
               <Route path="/redeem" element={<ProtectedRoute><Redeem /></ProtectedRoute>} />
-              <Route path="/membership" element={<ProtectedRoute><Membership /></ProtectedRoute>} />
+              <Route path="/profile" element={<ProtectedRoute><Membership /></ProtectedRoute>} />
+              <Route path="/membership" element={<Navigate to="/profile" replace />} />
+              <Route path="/promo" element={<Navigate to="/redeem?tab=voucher" replace />} />
+              <Route path="/promo/:id" element={<ProtectedRoute><PromoDetail /></ProtectedRoute>} />
               <Route path="/tier-details" element={<ProtectedRoute><TierDetails /></ProtectedRoute>} />
               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
               <Route path="/chat" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
@@ -137,9 +140,9 @@ const AppContent = () => {
           </div>
         </div>
       </div>
-      
-      {/* Floating Chat Bubble for Dashboard, Redeem, Promo, and Membership */}
-      {['/dashboard', '/redeem', '/promo', '/membership'].includes(location.pathname) && <ChatBubble />}
+
+      {/* Floating Chat Bubble for Dashboard, Redeem, Menu, and Profile */}
+      {['/dashboard', '/redeem', '/menu', '/profile'].includes(location.pathname) && <ChatBubble />}
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutGrid, Tag, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode } from 'lucide-react';
+import { LayoutGrid, Menu as MenuIcon, CircleUser, LogOut, Hexagon, ShoppingBag, AlertTriangle, QrCode } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import QRMemberModal from './QRMemberModal';
 const Sidebar = () => {
@@ -16,6 +16,7 @@ const Sidebar = () => {
     setShowLogoutConfirm(false);
     window.location.href = '/auth';
   };
+  const navLinkClass = ({ isActive }) => (isActive ? 'nav-item active' : 'nav-item');
   return (
     <>
       <aside className="sidebar">
@@ -28,15 +29,15 @@ const Sidebar = () => {
           </span>
         </div>
         <nav className="nav-links">
-          <NavLink to="/dashboard" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+          <NavLink to="/dashboard" className={navLinkClass}>
             <LayoutGrid size={22} strokeWidth={1.5} />
             <span>Beranda</span>
           </NavLink>
-          <NavLink to="/promo" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
-            <Tag size={22} strokeWidth={1.5} />
-            <span>Promo</span>
+          <NavLink to="/menu" className={navLinkClass}>
+            <MenuIcon size={22} strokeWidth={1.5} />
+            <span>Menu</span>
           </NavLink>
-          {/* QR Member — menu biasa rata kiri, tanpa styling floating */}
+          {/* QR Member — menu biasa rata kiri di desktop, floating di tengah pada mobile */}
           <button
             type="button"
             onClick={() => setShowQR(true)}
@@ -50,11 +51,11 @@ const Sidebar = () => {
             <span className="qr-item-label qr-item-label-full">QR Member</span>
             <span className="qr-item-label qr-item-label-short">QR</span>
           </button>
-          <NavLink to="/redeem" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+          <NavLink to="/redeem" className={navLinkClass} title="Redeem & Promo">
             <ShoppingBag size={22} strokeWidth={1.5} />
             <span>Redeem</span>
           </NavLink>
-          <NavLink to="/membership" className={({ isActive }) => isActive ? "nav-item active" : "nav-item"}>
+          <NavLink to="/profile" className={navLinkClass}>
             <CircleUser size={22} strokeWidth={1.5} />
             <span>Profile</span>
           </NavLink>
@@ -63,7 +64,7 @@ const Sidebar = () => {
           <div className="flex-between">
             <div 
               className="flex-center gap-2"
-              onClick={() => navigate('/membership')}
+              onClick={() => navigate('/profile')}
               style={{ cursor: 'pointer', transition: 'opacity 0.2s' }}
               onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
               onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}

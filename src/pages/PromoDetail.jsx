@@ -18,7 +18,7 @@ const PromoDetail = () => {
     return (
       <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', justifyContent: 'center', alignItems: 'center' }}>
         <h2 style={{ color: '#FFFFFF', marginBottom: '1rem' }}>Voucher tidak ditemukan</h2>
-        <button onClick={() => navigate('/promo')} style={{ padding: '0.75rem 1.5rem', background: '#3B82F6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, cursor: 'pointer' }}>Kembali</button>
+        <button onClick={() => navigate('/redeem?tab=voucher')} style={{ padding: '0.75rem 1.5rem', background: '#3B82F6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 600, cursor: 'pointer' }}>Kembali</button>
       </div>
     );
   }
@@ -34,7 +34,7 @@ const PromoDetail = () => {
       {/* Header */}
       <div style={{ padding: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0, position: 'relative' }}>
         <button 
-          onClick={() => navigate('/promo')} 
+          onClick={() => navigate('/redeem?tab=voucher')}
           style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '12px' }}
         >
           <ArrowLeft size={20} color="#FFFFFF" />
