@@ -103,6 +103,36 @@ const resolveLocalPointLabKnowledge = (query) => {
     return "**PointLab** adalah aplikasi membership & loyalti resmi kantin modern **WarmingUp / Ngolab** di Lantai 4 FIT Telkom University. Melalui PointLab, Anda dapat mengumpulkan poin setiap kali memesan makanan/minuman, menaikkan tingkatan tier loyalitas, dan menukarkan poin dengan berbagai voucher potongan harga!";
   }
 
+  // 15. Small talk: sapaan, terima kasih, penutup singkat
+  const smallTalkGreeting = [
+    'halo','hai','hi','hello','pagi','siang','sore','malam',
+    'assalamualaikum','permisi','p',
+    'selamat pagi','selamat siang','selamat sore','selamat malam'
+  ];
+  const smallTalkThanks = [
+    'makasih','terima kasih','thanks','thank you','thx','tengkyu',
+    'ok makasih','sip makasih','oke makasih','makasih ya','trims','tq'
+  ];
+  const smallTalkClosing = [
+    'ok','oke','sip','siap','baik','noted','paham','mantap','keren',
+    'oke siap','dah','bye','sampai jumpa','dadah','goodbye','see you'
+  ];
+  const matchesSmallTalk = (words) => words.some((word) =>
+    word.includes(' ')
+      ? q.includes(word)
+      : new RegExp(`\b${word}\b`).test(q)
+  );
+
+  if (matchesSmallTalk(smallTalkGreeting)) {
+    return "Halo! Senang bertemu kamu. Ada yang bisa saya bantu seputar menu, promo, poin, atau lokasi WarmingUp Lantai 4 FIT?";
+  }
+  if (matchesSmallTalk(smallTalkThanks)) {
+    return "Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lain seputar menu, promo, atau poin PointLab, langsung tanya saja ya!";
+  }
+  if (matchesSmallTalk(smallTalkClosing)) {
+    return "Siap! Kalau nanti butuh info menu, promo, atau poin PointLab, chat di sini lagi ya.";
+  }
+
   // Fallback Edukatif jika tidak ada kata kunci yang cocok
   return "Maaf, saya belum menemukan jawaban yang tepat untuk pertanyaan tersebut.\n\nNamun, sebagai asisten resmi **PointLab (WarmingUp Lantai 4 FIT)**, Anda bisa menanyakan:\n- **Poin & Membership:** Cara mengumpulkan poin, daftar tier, dan voucher diskon\n- **Menu & Harga:** Ayam Bakar (Rp 23k), Nasi Goreng Gila (Rp 14k), Es Teh (Rp 7k)\n- **Kerja Sama & Kontak:** Info tempat rapat, cashback tunai, dan WhatsApp / Instagram support\n- **Pembayaran:** Pembayaran via QRIS atau Tunai\n- **Cara Pesan:** Kiosk Sensor Gestur atau langsung di kasir\n- **Lokasi & Jam Buka:** Lantai 4 FIT, Senin – Jumat 08.00 – 17.00 WIB\n\nSilakan tanyakan salah satu topik di atas ya! 😊";
 };
@@ -318,6 +348,8 @@ Informasi resmi:
 8. Kerja Sama, Tempat Rapat & Kontak Resmi: WarmingUp Lantai 4 FIT terbuka untuk kerja sama (rapat organisasi/komunitas, gathering, event, katering). Keuntungan: cashback langsung dalam bentuk uang tunai (cash). Kontak: WhatsApp +62 813-7488-1250, Instagram @ngolabcafe, atau kasir Lantai 4 FIT.
 9. Jika informasi tidak tersedia atau di luar topik, jangan mengarang; jawab sopan dan arahkan ke kasir/WhatsApp resmi.
 Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.
+10. Pesan basa-basi (sapaan, terima kasih, penutup) ditanggapi ramah singkat. Jika pesan memuat topik inti (menu, harga, promo, poin, tier, lokasi, jam operasional, atau cara pesan), jawab topik inti tersebut, bukan hanya basa-basi.
+
 Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
   // Sebelum paint: saat sesi dibuka dari riwayat, langsung scroll ke pesan terakhir

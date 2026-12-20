@@ -393,6 +393,76 @@ const KNOWLEDGE_ITEMS = [
       "Untuk reset/ganti password:\n" +
       "1. Belum login: klik 'Lupa Password?' di halaman Login, masukkan email/username terdaftar untuk menerima petunjuk reset.\n" +
       "2. Sudah login: menu Akun/Profile, Pengaturan Profil, Ganti Password; buat sandi baru minimal 6 karakter, lalu simpan."
+  },
+  {
+    topic: "smalltalk_greeting",
+    smallTalk: true,
+    keywords: [
+      "halo",
+      "hai",
+      "hi",
+      "hello",
+      "pagi",
+      "siang",
+      "sore",
+      "malam",
+      "assalamualaikum",
+      "permisi",
+      "p",
+      "selamat pagi",
+      "selamat siang",
+      "selamat sore",
+      "selamat malam"
+    ],
+    answer:
+      "Halo! Senang bertemu kamu. Ada yang bisa saya bantu seputar menu, promo, poin, " +
+      "atau lokasi WarmingUp Lantai 4 FIT?"
+  },
+  {
+    topic: "smalltalk_thanks",
+    smallTalk: true,
+    keywords: [
+      "makasih",
+      "terima kasih",
+      "thanks",
+      "thank you",
+      "thx",
+      "tengkyu",
+      "ok makasih",
+      "sip makasih",
+      "oke makasih",
+      "makasih ya",
+      "trims",
+      "tq"
+    ],
+    answer:
+      "Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lain seputar menu, promo, " +
+      "atau poin PointLab, langsung tanya saja ya!"
+  },
+  {
+    topic: "smalltalk_closing",
+    smallTalk: true,
+    keywords: [
+      "ok",
+      "oke",
+      "sip",
+      "siap",
+      "baik",
+      "noted",
+      "paham",
+      "mantap",
+      "keren",
+      "oke siap",
+      "dah",
+      "bye",
+      "sampai jumpa",
+      "dadah",
+      "goodbye",
+      "see you"
+    ],
+    answer:
+      "Siap! Kalau nanti butuh info menu, promo, atau poin PointLab, " +
+      "chat di sini lagi ya."
   }
 ];
 
@@ -448,18 +518,31 @@ class ChatModel {
     if (!query) return null;
 
     const lower = normalizeText(query);
-    let best = null;
-    let bestScore = 0;
+    let bestCore = null;
+    let bestCoreScore = 0;
+    let bestSmallTalk = null;
+    let bestSmallTalkScore = 0;
 
     for (const item of this.knowledge) {
       const score = scoreItem(item, lower);
-      if (score > bestScore) {
-        best = item;
-        bestScore = score;
+      if (score <= 0) continue;
+
+      if (item.smallTalk) {
+        if (score > bestSmallTalkScore) {
+          bestSmallTalk = item;
+          bestSmallTalkScore = score;
+        }
+      } else if (score > bestCoreScore) {
+        bestCore = item;
+        bestCoreScore = score;
       }
     }
 
-    return best ? best.answer : OUT_OF_SCOPE_ANSWER;
+    // Inti topik selalu menang dibala basa-basi, supaya pertanyaan campuran
+    // seperti "halo, harga ayam bakar" tetap dijawab sebagai topik menu.
+    if (bestCore) return bestCore.answer;
+    if (bestSmallTalk) return bestSmallTalk.answer;
+    return OUT_OF_SCOPE_ANSWER;
   }
 
   getKnowledgeBase() {
