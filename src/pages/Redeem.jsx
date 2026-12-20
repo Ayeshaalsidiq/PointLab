@@ -106,7 +106,7 @@ const Redeem = () => {
   const openVoucher = (voucher) => setSelectedVoucher(voucher);
 
   return (
-    <div style={{ background: '#FFFFFF', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
+    <div style={{ background: '#FFFFFF', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100dvh', width: '100%' }}>
 
       {/* Header Area */}
       <div style={{ padding: '1.5rem 1.5rem 1rem 1.5rem', flexShrink: 0 }}>

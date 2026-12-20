@@ -45,7 +45,7 @@ const Dashboard = () => {
     return () => clearInterval(interval);
   }, [activeTab]);
   return (
-    <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
+    <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100dvh', width: '100%' }}>
       <div style={{ padding: '1.5rem 1.5rem 1.5rem 1.5rem', flexShrink: 0 }}>
         {user && !user.email_verified_at && (
           <div
@@ -180,7 +180,7 @@ const Dashboard = () => {
           background: 'white', 
           borderRadius: '30px 30px 0 0', 
           paddingTop: '1.5rem', 
-          paddingBottom: '2rem',
+          paddingBottom: 'calc(9.5rem + env(safe-area-inset-bottom, 0px))',
           display: 'flex',
           flexDirection: 'column',
           flex: 1,

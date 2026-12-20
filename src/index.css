@@ -30,7 +30,6 @@
   --ink-muted: #64748B;
   --accent-ink: #C2410C;
   --success-ink: #047857;
-  --content-bottom-space: calc(176px + var(--safe-bottom));
   }
 * {
   margin: 0;
@@ -782,12 +781,19 @@ button.nav-item.qr-item {
 @media (max-width: 768px) {
   .main-content {
       margin-left: 0;
-      padding-bottom: var(--content-bottom-space);
-      background: var(--bg-base);
+      padding-bottom: 0;
+      background: #F4F6FA;
     }
+  body {
+    background: #F4F6FA;
+  }
+  .app-container {
+    background: #F4F6FA;
+  }
   .content-wrapper {
     max-width: 100%;
-    min-height: auto;
+    min-height: 100dvh;
+    background: #F4F6FA;
     border: none;
     box-shadow: none;
   }
@@ -960,11 +966,11 @@ button.nav-item.qr-item {
 }
 /* Ruang tambahan di bawah konten agar tidak tertutup bottom nav / chat bubble */
 .page-bottom-space {
-  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 769px) {
   .page-bottom-space {
-    padding-bottom: 3rem;
+    padding-bottom: 6rem;
   }
 }
 /* Segmented control untuk halaman Redeem */
@@ -1109,7 +1115,13 @@ button.nav-item.qr-item {
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  padding: 0 0 calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding: 0 0 calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 769px) {
+  .history-page {
+    padding-bottom: 2.5rem;
+  }
 }
 .history-topbar {
   width: 100%;
@@ -1164,30 +1176,16 @@ button.nav-item.qr-item {
   padding: 0 1.25rem;
 }
 
-/* Ringkasan saldo: satu blok navy editorial, tanpa ikon berjamin/border bertumpuk */
+/* Ringkasan saldo: ringan, bersih, tanpa glow atau kartu navy */
 .history-summary {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #0F172A;
-  color: #FFFFFF;
-  padding: 1.4rem 1.4rem 1.5rem;
-  margin-bottom: 1rem;
-}
-.history-summary::after {
-  content: '';
-  position: absolute;
-  top: -110px;
-  right: -70px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 122, 3, 0.32) 0%, rgba(255, 122, 3, 0) 70%);
-  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #FFFFFF;
+  padding: 1rem 1.15rem 1.05rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 .history-summary__top {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1195,62 +1193,74 @@ button.nav-item.qr-item {
 }
 .history-summary__label {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #94A3B8;
+  color: var(--ink-muted);
 }
 .history-summary__tier {
   flex: 0 0 auto;
-  padding: 0.28rem 0.6rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2E8F0;
-  font-size: 0.68rem;
-  font-weight: 600;
+  border: 1px solid #FFD9B3;
+  background: #FFF1E6;
+  color: #C2410C;
+  font-size: 0.66rem;
+  font-weight: 700;
 }
 .history-summary__amount-row {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
-  margin: 0.5rem 0 0.2rem;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0;
 }
 .history-summary__amount {
   margin: 0;
-  font-size: clamp(2.1rem, 8.5vw, 2.9rem);
+  font-size: clamp(1.7rem, 7vw, 2.1rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.035em;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .history-summary__unit {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: #CBD5E1;
+  color: var(--ink-muted);
+}
+.history-summary__progress {
+  margin-top: 0.7rem;
+}
+.history-summary__track {
+  height: 4px;
+  border-radius: 999px;
+  background: #E9ECF3;
+  overflow: hidden;
+}
+.history-summary__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #FF7A03 0%, #FFA34D 100%);
 }
 .history-summary__hint {
-  position: relative;
-  z-index: 1;
-  margin: 0.55rem 0 0;
-  font-size: 0.76rem;
-  line-height: 1.5;
-  color: #94A3B8;
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
 }
 .history-summary__hint strong {
-  color: #FED7AA;
+  color: #C2410C;
   font-weight: 600;
 }
 
 /* Filter segmented: 1 baris, label pendek agar tidak pernah wrap */
 .history-toolbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
   margin: 0.25rem 0 0.85rem;
 }
 .history-segmented {
@@ -1264,13 +1274,13 @@ button.nav-item.qr-item {
 .history-segmented__btn {
   flex: 1 1 0;
   min-width: 0;
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem 0.4rem;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--ink-muted);
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: clamp(0.68rem, 3.1vw, 0.78rem);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -1287,7 +1297,6 @@ button.nav-item.qr-item {
   box-shadow: 0 0 0 2px rgba(255, 122, 3, 0.6);
 }
 .history-count {
-  flex: 0 0 auto;
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--ink-muted);
@@ -1573,11 +1582,11 @@ button.nav-item.qr-item {
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
-  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem 2rem;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(9.5rem + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 769px) {
   .catalog-inner {
-    padding: 1.75rem 1.5rem 3rem;
+    padding: 1.75rem 1.5rem 6rem;
   }
 }
 .catalog-header {

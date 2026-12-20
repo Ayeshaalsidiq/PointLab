@@ -116,7 +116,7 @@ const Membership = () => {
   const displayName = profileName || user?.nama || user?.name || 'Member PointLab';
   const displayPhone = profilePhone || user?.phone || user?.telp || '-';
   return (
-    <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
+    <div style={{ background: '#1A1B27', flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100dvh', width: '100%' }}>
       {/* Header Profile Area */}
       <div style={{ padding: '2rem 1.5rem 1rem 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -187,7 +187,7 @@ const Membership = () => {
           background: 'white', 
           borderRadius: '30px 30px 0 0', 
           paddingTop: '70px', 
-          paddingBottom: '3rem',
+          paddingBottom: 'calc(9.5rem + env(safe-area-inset-bottom, 0px))',
           display: 'flex',
           flexDirection: 'column',
           flex: 1,

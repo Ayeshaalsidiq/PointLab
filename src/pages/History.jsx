@@ -239,6 +239,11 @@ const History = () => {
   const nextTier = tierInfo?.nextTier || '';
   const remaining = nextPoints - (Number(points) || 0);
 
+  const progress = Math.min(
+    100,
+    Math.max(0, Number(tierInfo?.progress) || 0),
+  );
+
   return (
     <div className="history-page">
       <header className="history-topbar">
@@ -269,16 +274,26 @@ const History = () => {
             </h2>
             <span className="history-summary__unit">poin</span>
           </div>
-          <p className="history-summary__hint">
-            {remaining > 0 && nextTier ? (
-              <>
-                <strong>{remaining.toLocaleString('id-ID')} poin</strong> lagi
-                menuju {nextTier}
-              </>
-            ) : (
-              'Anda sudah berada di tier tertinggi'
-            )}
-          </p>
+          {nextTier ? (
+            <div className="history-summary__progress">
+              <div className="history-summary__track">
+                <span
+                  className="history-summary__fill"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              <p className="history-summary__hint">
+                <strong>
+                  {remaining.toLocaleString('id-ID')} poin
+                </strong>{' '}
+                lagi menuju {nextTier}
+              </p>
+            </div>
+          ) : (
+            <p className="history-summary__hint">
+              Anda sudah berada di tier tertinggi
+            </p>
+          )}
         </section>
 
         <div className="history-toolbar">
