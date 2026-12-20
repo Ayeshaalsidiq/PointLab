@@ -19,7 +19,7 @@ const Sidebar = () => {
   const navLinkClass = ({ isActive }) => (isActive ? 'nav-item active' : 'nav-item');
   return (
     <>
-      <aside className="sidebar">
+      <aside className="sidebar bottom-nav">
         <div className="sidebar-logo">
           <div style={{ background: 'var(--gradient-primary)', padding: '0.5rem', borderRadius: '12px', display: 'flex', alignItems: 'center' }}>
             <Hexagon color="white" size={24} strokeWidth={1.5} />

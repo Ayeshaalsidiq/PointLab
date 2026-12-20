@@ -14,7 +14,7 @@ const ignoreUmamiPlugin = () => ({
     order: 'pre',
     handler(html) {
       return html.replace(
-        /<script([^>]*src=["']\/umami-analytics\/script\.js["'][^>]*)><\/script>/gi,
+        /<script([^>]*src=["']\/umami-analytics\/script\.js[^']*)><\/script>/gi,
         (match, attrs) => {
           if (/type=/i.test(attrs)) return match;
           return `<script type="module"${attrs}></script>`;
@@ -47,7 +47,17 @@ export default defineConfig({
   publicDir: 'static',
   build: {
     outDir: 'public',
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Pisahkan vendor agar cache browser lebih efisien
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          lucide: ['lucide-react'],
+          qr: ['qrcode.react', 'jsbarcode'],
+        },
+      },
+    },
   },
   server: {
     proxy: {

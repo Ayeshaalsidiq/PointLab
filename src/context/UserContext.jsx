@@ -107,6 +107,7 @@ export const UserProvider = ({ children }) => {
       return {
         id: 0,
         name: 'Classmate',
+        multiplier: 1,
         card: tier1Card,
         gradient: ['#94A3B8', '#475569'],
         gradientDashboard: ['#94A3B8', '#CBD5E1'],
@@ -131,6 +132,7 @@ export const UserProvider = ({ children }) => {
       return {
         id: 1,
         name: 'Study Buddy',
+        multiplier: 1.2,
         card: tier2Card,
         gradient: ['#FBBF24', '#B45309'],
         gradientDashboard: ['#FBBF24', '#FDE68A'],
@@ -156,6 +158,7 @@ export const UserProvider = ({ children }) => {
       return {
         id: 2,
         name: 'Campus Star',
+        multiplier: 1.5,
         card: tier3Card,
         gradient: ['#60A5FA', '#2563EB'],
         gradientDashboard: ['#FF7A03', '#F59E0B'],
@@ -182,6 +185,7 @@ export const UserProvider = ({ children }) => {
       return {
         id: 3,
         name: 'Hall of Fame',
+        multiplier: 2,
         card: tier4Card,
         gradient: ['#A855F7', '#7E22CE'],
         gradientDashboard: ['#9333EA', '#C084FC'],
