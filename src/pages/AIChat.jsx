@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
   ArrowLeft, Send, Sparkles, User, Copy, Check, 
@@ -213,6 +213,7 @@ const renderMessageContent = (content) => {
 
 const SESSIONS_STORAGE_KEY = 'pointlab_chat_sessions_v1';
 const ACTIVE_SESSION_STORAGE_KEY = 'pointlab_active_session_id';
+const EMPTY_MESSAGES = [];
 
 const createNewSessionObject = () => ({
   id: 'sess_' + Date.now(),
@@ -284,7 +285,18 @@ const AIChat = () => {
 
   // Sesi aktif saat ini & daftar pesan di dalamnya
   const currentSession = sessions.find(s => s.id === activeSessionId) || sessions[0] || null;
-  const messages = currentSession?.messages || [];
+  const messages = currentSession?.messages || EMPTY_MESSAGES;
+
+  const messagesContainerRef = useRef(null);
+  const initialScrollDone = useRef(false);
+  const prevMessageCount = useRef(messages.length);
+  const pendingResetScroll = useRef(false);
+  const pendingSessionScroll = useRef(null); // 'bottom' | 'top'
+
+  const resetChatScroll = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (messagesContainerRef.current) messagesContainerRef.current.scrollTop = 0;
+  };
 
   // ==========================================
   // KONFIGURASI API RAG (AIONES) & GEMINI
@@ -306,10 +318,64 @@ Informasi resmi:
 8. Kerja Sama, Tempat Rapat & Kontak Resmi: WarmingUp Lantai 4 FIT sangat terbuka untuk kerja sama (seperti tempat rapat organisasi/komunitas, gathering, atau event). Keuntungan kerja sama: bisa dapat cashback langsung dalam bentuk uang tunai (cash)! Kontak untuk kerja sama/bantuan (sama dengan di menu Pusat Bantuan): WhatsApp +62 813-7488-1250 dan Instagram @ngolabcafe, atau langsung ke kasir Lantai 4 FIT.
 Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
-  // Auto-scroll
+  // Sebelum paint: saat sesi dibuka dari riwayat, langsung scroll ke pesan terakhir
+  // agar tidak melihat posisi atas daftar pesan lebih dulu.
+  useLayoutEffect(() => {
+    if (pendingSessionScroll.current === 'bottom') {
+      pendingSessionScroll.current = null;
+      const el = messagesContainerRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    }
+  }, [activeSessionId, messages]);
+
+  // Auto-scroll: hanya pesan baru / pembukaan sesi berisi.
+  // Saat mount kosong (empty state) tetap di paling atas; tidak scroll ke kartu prompt.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isTyping]);
+    const container = messagesContainerRef.current;
+
+    const scrollToBottom = () => {
+      if (container) container.scrollTop = container.scrollHeight;
+    };
+
+    if (!initialScrollDone.current) {
+      initialScrollDone.current = true;
+      prevMessageCount.current = messages.length;
+
+      if (messages.length === 0) {
+        resetChatScroll();
+      } else {
+        // Membuka sesi histori yang sudah ada isinya: tampilkan pesan terakhir.
+        requestAnimationFrame(() => requestAnimationFrame(scrollToBottom));
+      }
+      return;
+    }
+
+    if (pendingResetScroll.current) {
+      pendingResetScroll.current = false;
+      resetChatScroll();
+      prevMessageCount.current = messages.length;
+      return;
+    }
+
+    if (pendingSessionScroll.current === 'top') {
+      pendingSessionScroll.current = null;
+      resetChatScroll();
+      prevMessageCount.current = messages.length;
+      return;
+    }
+
+    if (pendingSessionScroll.current === 'bottom') {
+      pendingSessionScroll.current = null;
+      prevMessageCount.current = messages.length;
+      requestAnimationFrame(scrollToBottom);
+      return;
+    }
+
+    if (messages.length > prevMessageCount.current) {
+      prevMessageCount.current = messages.length;
+      requestAnimationFrame(scrollToBottom);
+    }
+  }, [messages, activeSessionId]);
 
   const callGeminiAPI = async (userText, recentMessages = []) => {
     // 1. Coba lewat backend PointLab /api/chat/query agar API Key aman di sisi server
@@ -477,7 +543,9 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
   // Handler fitur Sesi Chat
   const handleNewChat = () => {
+    pendingResetScroll.current = true;
     if (currentSession && currentSession.messages.length === 0) {
+      resetChatScroll();
       setShowHistoryDrawer(false);
       return;
     }
@@ -488,6 +556,8 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
   };
 
   const handleSelectSession = (id) => {
+    const selected = sessions.find(s => s.id === id);
+    pendingSessionScroll.current = selected && selected.messages?.length ? 'bottom' : 'top';
     setActiveSessionId(id);
     setShowHistoryDrawer(false);
   };
@@ -502,6 +572,7 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
     } else {
       setSessions(updated);
       if (activeSessionId === idToDelete) {
+        pendingSessionScroll.current = updated[0]?.messages?.length ? 'bottom' : 'top';
         setActiveSessionId(updated[0].id);
       }
     }
@@ -513,6 +584,7 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
   const confirmClearAllHistory = () => {
     const brandNew = createNewSessionObject();
+    pendingSessionScroll.current = 'top';
     setSessions([brandNew]);
     setActiveSessionId(brandNew.id);
     setShowClearConfirmModal(false);
@@ -548,7 +620,7 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#F8FAFC', position: 'relative', overflow: 'hidden' }}>
+    <div className="ai-page" style={{ display: 'flex', flexDirection: 'column', background: '#F8FAFC', position: 'relative', overflow: 'hidden', overscrollBehavior: 'contain' }}>
       
       {/* Subtle ambient glow */}
       <div style={{ position: 'absolute', top: '-120px', left: '15%', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(255, 122, 3, 0.08) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }}></div>
@@ -561,7 +633,7 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
         borderBottom: '1px solid #E2E8F0',
         padding: '0.75rem 1rem',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        zIndex: 50, position: 'sticky', top: 0
+        zIndex: 50, position: 'relative', flexShrink: 0
       }}>
         {/* Sisi Kiri: Tombol Back + Avatar Bulat + Nama */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
@@ -1012,18 +1084,24 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
       )}
 
       {/* Main Conversation Feed */}
-      <div style={{ 
-        flex: 1, 
-        overflowY: 'auto', 
-        padding: '1.5rem 1rem 6rem 1rem', 
-        display: 'flex', flexDirection: 'column', 
-        zIndex: 5 
-      }}>
+      <div
+        ref={messagesContainerRef}
+        style={{ 
+          flex: 1, 
+          minHeight: 0, 
+          overflowY: 'auto', 
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehavior: 'contain',
+          padding: '1.5rem 1rem 1.5rem 1rem', 
+          display: 'flex', flexDirection: 'column', 
+          zIndex: 5 
+        }}
+      >
         <div style={{ maxWidth: '820px', width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           
           {/* Welcome Screen */}
           {messages.length === 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '2.5rem', paddingBottom: '2rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: '1.5rem', paddingBottom: '2rem' }}>
               
               {/* Hero Icon Lingkaran */}
               <div style={{ 
@@ -1234,9 +1312,9 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
       {/* Input Area Bersih Tanpa Footnote Disclaimer */}
       <div style={{ 
-        position: 'absolute', bottom: 0, left: 0, right: 0,
+        flexShrink: 0,
         background: 'linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 0.95) 30%, #F8FAFC 100%)',
-        padding: '1rem 1rem 1.25rem 1rem', 
+        padding: '1rem 1rem calc(12px + env(safe-area-inset-bottom, 0px))', 
         zIndex: 40 
       }}>
         <div style={{ maxWidth: '820px', width: '100%', margin: '0 auto' }}>
@@ -1257,7 +1335,7 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Tanya menu, harga, lokasi, atau poin ke Ngolab AI..." 
               style={{ 
-                flex: 1, border: 'none', outline: 'none', background: 'transparent',
+                flex: 1, minWidth: 0, maxWidth: '100%', border: 'none', outline: 'none', background: 'transparent',
                 fontSize: '0.95rem', color: '#1E293B', fontWeight: 500
               }} 
             />
@@ -1281,6 +1359,11 @@ Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
       </div>
       
       <style>{`
+        .ai-page {
+          height: 100vh;
+          height: 100dvh;
+          min-height: 100dvh;
+        }
         @keyframes bounce {
           0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
           40% { transform: scale(1); opacity: 1; }

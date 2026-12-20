@@ -99,8 +99,8 @@ const AppContent = () => {
   const isAuthenticated = Boolean(token || getStoredToken());
   const isAuthPage = location.pathname === '/auth';
   const isForgotPasswordPage = location.pathname === '/forgot-password';
-  const isFullScreenPage = ['/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
-  const isNoGlobalHeaderPage = ['/redeem', '/menu', '/profile', '/membership', '/verify-email', '/tier-details', '/history', '/chat', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+  const isFullScreenPage = ['/tier-details', '/history', '/chat', '/ai', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
+  const isNoGlobalHeaderPage = ['/redeem', '/menu', '/profile', '/membership', '/verify-email', '/tier-details', '/history', '/chat', '/ai', '/feedback'].includes(location.pathname) || location.pathname.startsWith('/promo/');
   const isVerifyEmailPage = location.pathname === '/verify-email';
 
   if (isAuthPage || isForgotPasswordPage || isVerifyEmailPage) {
@@ -128,7 +128,7 @@ const AppContent = () => {
       <div className="main-content" style={isFullScreenPage ? { marginLeft: 0, paddingBottom: 0 } : {}}>
         <div className="content-wrapper" style={{ flex: 1, display: 'flex', flexDirection: 'column', width: '100%' }}>
           {!isNoGlobalHeaderPage && <Header />}
-          <div key={location.pathname} className="animate-fade-in" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, width: '100%' }}>
+          <div key={location.pathname} className={`animate-fade-in${['/chat', '/ai'].includes(location.pathname) ? ' no-page-enter' : ''}`} style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, width: '100%' }}>
             <Routes location={location}>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
@@ -142,6 +142,7 @@ const AppContent = () => {
               <Route path="/tier-details" element={<ProtectedRoute><TierDetails /></ProtectedRoute>} />
               <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
               <Route path="/chat" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
+              <Route path="/ai" element={<ProtectedRoute><AIChat /></ProtectedRoute>} />
               <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
               <Route path="/verify-email" element={<VerifyEmail />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
