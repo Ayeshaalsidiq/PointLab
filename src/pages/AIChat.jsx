@@ -22,7 +22,7 @@ const resolveLocalPointLabKnowledge = (query) => {
 
   // 3. Penukaran Poin & Voucher (Tukar Poin / Redeem / Hadiah / Promo)
   if (q.includes('tukar') || q.includes('redeem') || q.includes('voucher') || q.includes('hadiah') || q.includes('diskon') || q.includes('promo') || q.includes('kode promo')) {
-    return "Poin **PointLab** Anda bisa ditukarkan dengan berbagai reward & voucher potongan harga menarik:\n\n- **Diskon 20% Ayam Bakar:** Tukar 200 poin (min. order Rp 10.000)\n- **Beli Ayam Bakar Gratis Es Teh:** Tukar 400 poin\n- **Cashback 20%:** Tukar 2.500 poin\n- **Voucher Kantin Rp 50.000:** Tukar 5.000 poin\n- **Kode Promo Tambahan:** Gunakan kode **NGOLABin88**\n\n💡 **Cara Penukaran:** Buka aplikasi PointLab, masuk ke tab **Rewards / Voucher**, pilih voucher yang diinginkan, lalu klik Tukar Poin sebelum melakukan transaksi di kasir!";
+    return "Poin **PointLab** Anda bisa ditukarkan dengan berbagai reward & voucher potongan harga menarik:\n\n- **Diskon 20% Ayam Bakar:** Tukar 200 poin (min. order Rp 10.000)\n- **Beli Ayam Bakar Gratis Es Teh:** Tukar 400 poin\n- **Cashback 20%:** Tukar 2.500 poin\n- **Voucher Kantin Rp 50.000:** Tukar 5.000 poin\n- **Kode Promo Tambahan:** Gunakan kode **NGOLABin88**\n\n💡 **Cara Penukaran:** Buka aplikasi PointLab, masuk ke tab **Rewards / Voucher**, pilih voucher yang diinginkan, lalu klik Tukar Poin sebelum melakukan transaksi di kasir! Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir. Cek tab Rewards/Voucher untuk promo aktif lainnya.";
   }
 
   // 4. Cara Dapat Poin & Sistem Kumpul Poin
@@ -32,12 +32,12 @@ const resolveLocalPointLabKnowledge = (query) => {
 
   // 5. Tier / Tingkatan Membership
   if (q.includes('tier') || q.includes('tingkat') || q.includes('level') || q.includes('membership') || (q.includes('member') && !q.includes('bayar'))) {
-    return "Tingkatan Membership PointLab:\n- **Tier 1 - Classmate (0 - 5.000 Poin):** Multiplier 1x, promo reguler, voucher selamat datang gratis minuman.\n- **Tier 2 - Study Buddy (5.001 - 15.000 Poin):** Multiplier 1.2x, gratis upsize 1x/minggu, gratis topping, diskon 5% hari Selasa.\n- **Tier 3 - Campus Star (15.001 - 35.000 Poin):** Multiplier 1.5x, diskon tetap 5%, traktiran ultah gratis, antrean prioritas, akses secret menu.\n- **Tier 4 - Hall of Fame (35.001+ Poin):** Multiplier 2x, diskon tetap 15%, bebas upsize tanpa batas, voucher traktiran ultah Rp 150rb, meja VVIP, gratis kopi pagi.";
+    return "Tingkatan Membership PointLab:\n- **Tier 1 - Classmate (0 - 5.000 Poin):** Multiplier 1x, akses promo bulanan, gratis 1 minuman selamat datang, ulasan menu.\n- **Tier 2 - Study Buddy (5.001 - 15.000 Poin):** Multiplier 1.2x, gratis upsize 1x/minggu, gratis topping, promo 2 hari lebih awal, diskon 5% hari Selasa.\n- **Tier 3 - Campus Star (15.001 - 35.000 Poin):** Multiplier 1.5x, diskon tetap 5% semua menu, Birthday Treat, antrean dapur prioritas, akses Secret Menu, reservasi meja.\n- **Tier 4 - Hall of Fame (35.001+ Poin):** Multiplier 2x, diskon tetap 15%, bebas upsize tanpa batas, Birthday Feast Rp 150rb, meja VVIP, gratis kopi pagi, CS VIP 24/7.";
   }
 
   // 6. Penjelasan Poin Umum (Jika hanya bertanya 'poin' secara umum)
   if (q.includes('poin') || q.includes('point')) {
-    return "**Poin PointLab** adalah sistem loyalitas untuk setiap transaksi F&B di WarmingUp Lantai 4 FIT.\n\n- **Cara Kumpul Poin:** Belanja F&B (Rp 1.000 = 1 poin), bonus pendaftaran (100 poin), mini-game harian Play & Earn, dan sesi study coworking.\n- **Bisa Ditukar Menjadi:** Diskon 20% Ayam Bakar (200 poin), Beli Ayam Bakar Gratis Es Teh (400 poin), Cashback 20% (2.500 poin), dan Voucher Kantin Rp 50.000 (5.000 poin).\n\nTunjukkan QR Member PointLab Anda di kasir sebelum membayar untuk mulai mengumpulkan poin!";
+    return "**Poin PointLab** adalah sistem loyalitas untuk setiap transaksi F&B di WarmingUp Lantai 4 FIT.\n\n- **Cara Kumpul Poin:** Belanja F&B (Rp 1.000 = 1 poin), bonus pendaftaran (100 poin), mini-game harian Play & Earn, dan sesi study coworking.\n- **Bisa Ditukar Menjadi:** Diskon 20% Ayam Bakar (200 poin), Beli Ayam Bakar Gratis Es Teh (400 poin), Cashback 20% (2.500 poin), dan Voucher Kantin Rp 50.000 (5.000 poin). Kode promo tambahan: NGOLABin88 untuk potongan ekstra saat promo berlangsung.\n\nTunjukkan QR Member PointLab Anda di kasir sebelum membayar untuk mulai mengumpulkan poin!";
   }
 
   // 7. Metode Pembayaran & QRIS / Tunai
@@ -72,30 +72,30 @@ const resolveLocalPointLabKnowledge = (query) => {
 
   // 12. Menu Pre-Order (PO) - Menggunakan regex kata utuh agar tidak cocok dengan kata 'poin'
   if (/\bpo\b/i.test(q) || q.includes('pre order') || q.includes('pre-order') || q.includes('preorder') || q.includes('dok dok') || q.includes('padang')) {
-    return "Menu Spesial Pre-Order (PO) di WarmingUp:\n- **Mie Dok Dok (PO)** — Rp 17.000 (mie kuah kental gurih dengan bumbu khas hangat)\n- **Nasi Padang (PO Jum'at Berkah)** — Rp 15.000 (paket lengkap lezat khas Minang)\n\nSilakan pesan menu PO di kasir sebelum batas waktu pemesanan harian!";
+    return "Menu Spesial Pre-Order (PO) di WarmingUp:\n- **Mie Dok Dok (PO)** — Rp 17.000 (mie kuah kental gurih dengan bumbu khas hangat)\n- **Nasi Padang (PO Jum'at Berkah)** — Rp 15.000 (paket lengkap lezat khas Minang)\n\nSilakan pesan menu PO di kasir sebelum batas waktu pemesanan harian! Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
   }
 
   // 13. Menu Spesifik & Rekomendasi
   if (q.includes('menu') || q.includes('makan') || q.includes('minum') || q.includes('harga') || q.includes('ayam') || q.includes('nasi goreng') || q.includes('es teh') || /\bteh\b/i.test(q) || q.includes('pedas') || q.includes('murah') || q.includes('enak') || q.includes('rekomendasi') || q.includes('favorit') || q.includes('best seller')) {
     if (q.includes('rekomendasi') || q.includes('enak') || q.includes('favorit') || q.includes('best seller')) {
-      return "Rekomendasi menu terfavorit di WarmingUp / Ngolab:\n1. **Ayam Bakar (Rp 23.000)** — Daging empuk dengan bumbu bakar meresap lezat.\n2. **Nasi Goreng Gila (Rp 14.000)** — Sangat pedas dan gurih, menu wajib pencinta cabai!\n3. **Es Teh Manis (Rp 7.000)** — Minuman manis dingin yang segar.\n\nUntuk menu Pre-Order mingguan ada **Mie Dok Dok (Rp 17.000)** dan **Nasi Padang (Rp 15.000)**.";
+      return "Rekomendasi menu terfavorit di WarmingUp / Ngolab:\n1. **Ayam Bakar (Rp 23.000)** — Daging empuk dengan bumbu bakar meresap lezat.\n2. **Nasi Goreng Gila (Rp 14.000)** — Sangat pedas dan gurih, menu wajib pencinta cabai!\n3. **Es Teh Manis (Rp 7.000)** — Minuman manis dingin yang segar.\n\nUntuk menu Pre-Order mingguan ada **Mie Dok Dok (Rp 17.000)** dan **Nasi Padang (Rp 15.000)**. Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
     }
     if (q.includes('pedas')) {
-      return "Menu paling pedas di Ngolab adalah **Nasi Goreng Gila** seharga **Rp 14.000** dengan racikan cabai mantap dan topping melimpah!";
+      return "Menu paling pedas di Ngolab adalah **Nasi Goreng Gila** seharga **Rp 14.000** dengan racikan cabai mantap dan topping melimpah! Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
     }
     if (q.includes('murah')) {
-      return "Menu paling hemat di kantong mahasiswa:\n- Minuman: **Es Teh Manis** seharga **Rp 7.000**\n- Makanan: **Nasi Goreng Gila** seharga **Rp 14.000**";
+      return "Menu paling hemat di kantong mahasiswa:\n- Minuman: **Es Teh Manis** seharga **Rp 7.000**\n- Makanan: **Nasi Goreng Gila** seharga **Rp 14.000**. Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir";
     }
     if (q.includes('ayam')) {
-      return "Harga **Ayam Bakar** adalah **Rp 23.000** (Ready Meal bumbu bakar lezat). Tersedia juga promo diskon 20% dengan menukarkan 200 poin di PointLab!";
+      return "Harga **Ayam Bakar** adalah **Rp 23.000** (Ready Meal bumbu bakar lezat). Tersedia juga promo diskon 20% dengan menukarkan 200 poin di PointLab! Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
     }
     if (q.includes('nasi goreng') || q.includes('gila')) {
-      return "Pilihan Nasi Goreng di WarmingUp:\n- **Nasi Goreng Gila** — Rp 14.000 (pedas nampol, favorit mahasiswa)\n- **Nasi Goreng Reguler** — Rp 15.000 (gurih nikmat porsi pas)";
+      return "Pilihan Nasi Goreng di WarmingUp:\n- **Nasi Goreng Gila** — Rp 14.000 (pedas nampol, favorit mahasiswa)\n- **Nasi Goreng Reguler** — Rp 15.000 (gurih nikmat porsi pas). Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
     }
     if (q.includes('es teh') || /\bteh\b/i.test(q)) {
-      return "Harga **Es Teh Manis** adalah **Rp 7.000** dengan rasa manis dingin yang segar dan pas.";
+      return "Harga **Es Teh Manis** adalah **Rp 7.000** dengan rasa manis dingin yang segar dan pas. Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.";
     }
-    return "Berikut adalah daftar menu resmi di WarmingUp / Ngolab:\n\n**Makanan & Menu Utama:**\n- **Ayam Bakar** — Rp 23.000 (bumbu bakar khas lezat)\n- **Nasi Goreng Gila** — Rp 14.000 (sangat pedas, favorit mahasiswa)\n- **Nasi Goreng Reguler** — Rp 15.000 (gurih nikmat khas Ngolab)\n\n**Minuman:**\n- **Es Teh Manis** — Rp 7.000 (dingin segar manis pas)\n\n**Menu Spesial Pre-Order (PO):**\n- **Mie Dok Dok (PO)** — Rp 17.000\n- **Nasi Padang (PO Jum'at Berkah)** — Rp 15.000";
+    return "Berikut adalah daftar menu resmi di WarmingUp / Ngolab:\n\n**Makanan & Menu Utama:**\n- **Ayam Bakar** — Rp 23.000 (bumbu bakar khas lezat)\n- **Nasi Goreng Gila** — Rp 14.000 (sangat pedas, favorit mahasiswa)\n- **Nasi Goreng Reguler** — Rp 15.000 (gurih nikmat khas Ngolab)\n\n**Minuman:**\n- **Es Teh Manis** — Rp 7.000 (dingin segar manis pas)\n\n**Menu Spesial Pre-Order (PO):**\n- **Mie Dok Dok (PO)** — Rp 17.000\n- **Nasi Padang (PO Jum'at Berkah)** — Rp 15.000. Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir";
   }
 
   // 14. Tentang PointLab / Ngolab / WarmingUp
@@ -306,16 +306,18 @@ const AIChat = () => {
   const RAG_KB_ID = import.meta.env.VITE_RAG_KB_ID || 'kb_chat';
   const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
   
-  const systemPrompt = `Anda adalah AI Assistant resmi PointLab (Ngolab / WarmingUp).
+  const systemPrompt = `Anda adalah AI Assistant resmi PointLab (Ngolab / WarmingUp) Lantai 4 FIT, Telkom University.
 Informasi resmi:
-1. Lokasi WarmingUp / Ngolab berada di Lantai 4 Fakultas Ilmu Terapan (FIT), Telkom University.
+1. Lokasi: Lantai 4 Gedung Fakultas Ilmu Terapan (FIT), Telkom University, Bandung, Jawa Barat. Area ini berisi kantin F&B dan coworking/student lounge.
 2. PointLab adalah aplikasi perolehan dan penukaran poin membership kantin WarmingUp / Ngolab.
-3. Menu: Ayam Bakar Rp 23.000, Nasi Goreng Gila Rp 14.000 (sangat pedas), Nasi Goreng Reguler Rp 15.000, Es Teh Manis Rp 7.000, Pre-Order Mie Dok Dok Rp 17.000, Nasi Padang Rp 15.000.
-4. Cara pesan: Kiosk Sensor Gestur tanpa sentuh atau langsung di kasir Lantai 4 FIT (bayar Cash/QRIS). Scan QR PointLab untuk kumpulkan poin.
-5. Poin: Belanja F&B Rp 1.000 = 1 poin. Bonus daftar 100 poin. Game harian Play & Earn.
-6. Tier: Classmate (0-5k), Study Buddy (5k-15k), Campus Star (15k-35k), Hall of Fame (35k+).
-7. Redeem: Diskon 20% Ayam Bakar (200 poin), Beli Ayam Bakar Gratis Es Teh (400 poin), Cashback 20% (2.5k poin), Voucher Kantin 50rb (5k poin).
-8. Kerja Sama, Tempat Rapat & Kontak Resmi: WarmingUp Lantai 4 FIT sangat terbuka untuk kerja sama (seperti tempat rapat organisasi/komunitas, gathering, atau event). Keuntungan kerja sama: bisa dapat cashback langsung dalam bentuk uang tunai (cash)! Kontak untuk kerja sama/bantuan (sama dengan di menu Pusat Bantuan): WhatsApp +62 813-7488-1250 dan Instagram @ngolabcafe, atau langsung ke kasir Lantai 4 FIT.
+3. Menu: Ayam Bakar Rp 23.000, Nasi Goreng Gila Rp 14.000 (sangat pedas), Nasi Goreng Reguler Rp 15.000, Es Teh Manis Rp 7.000, Pre-Order Mie Dok Dok Rp 17.000, Nasi Padang Rp 15.000. Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.
+4. Cara pesan: Kiosk Sensor Gestur tanpa sentuh atau langsung di kasir Lantai 4 FIT (bayar Cash/QRIS). Pre-order pesan sebelum batas waktu harian. Scan QR PointLab untuk kumpulkan poin.
+5. Poin: Belanja F&B Rp 1.000 = 1 poin. Bonus daftar 100 poin. Game harian Play & Earn. Study Session (misal 90 menit = 45 poin). Tier lebih tinggi melipatgandakan poin hingga 2x.
+6. Tier: Classmate (0-5.000; 1x; promo bulanan; gratis 1 minuman selamat datang), Study Buddy (5.001-15.000; 1.2x; upsize 1x/minggu; gratis topping; diskon 5% Selasa), Campus Star (15.001-35.000; 1.5x; diskon 5% semua menu; Birthday Treat; antrian prioritas; Secret Menu; reservasi meja), Hall of Fame (>35.000; 2x; diskon 15%; upsize tanpa batas; Birthday Feast Rp 150.000; meja VVIP; kopi pagi; CS VIP 24/7).
+7. Redeem/Voucher: Diskon 20% Ayam Bakar (200 poin, min. order Rp 10.000), Beli Ayam Bakar Gratis Es Teh (400 poin), Cashback 20% (2.500 poin), Voucher Kantin Rp 50.000 (5.000 poin), kode promo NGOLABin88 untuk potongan ekstra saat promo berlangsung. Tukar/klaim di tab Rewards/Voucher sebelum transaksi di kasir.
+8. Kerja Sama, Tempat Rapat & Kontak Resmi: WarmingUp Lantai 4 FIT terbuka untuk kerja sama (rapat organisasi/komunitas, gathering, event, katering). Keuntungan: cashback langsung dalam bentuk uang tunai (cash). Kontak: WhatsApp +62 813-7488-1250, Instagram @ngolabcafe, atau kasir Lantai 4 FIT.
+9. Jika informasi tidak tersedia atau di luar topik, jangan mengarang; jawab sopan dan arahkan ke kasir/WhatsApp resmi.
+Harga dan promo dapat berubah sewaktu-waktu, silakan konfirmasi di kasir.
 Jawab ramah, padat, dan jangan pakai nomor sitasi seperti [1].`;
 
   // Sebelum paint: saat sesi dibuka dari riwayat, langsung scroll ke pesan terakhir
