@@ -36,31 +36,24 @@ function MembershipModal({ open, onClose, labelledBy, zIndex = 1000, maxWidth = 
 
   if (!open) return null;
 
-  return (
-    <>
-      {createPortal(
-        <div
-          className="membership-modal-backdrop"
-          style={{ zIndex }}
-          onClick={onClose}
-          aria-hidden="true"
-        />,
-        document.body
-      )}
-      {createPortal(
-        <div
-          className="membership-modal-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={labelledBy}
-          onClick={(event) => event.stopPropagation()}
-          style={{ zIndex: zIndex + 1, maxWidth }}
-        >
-          {children}
-        </div>,
-        document.body
-      )}
-    </>
+  return createPortal(
+    <div
+      className="membership-modal-backdrop"
+      style={{ zIndex }}
+      onClick={onClose}
+    >
+      <div
+        className="membership-modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={labelledBy}
+        onClick={(event) => event.stopPropagation()}
+        style={{ maxWidth }}
+      >
+        {children}
+      </div>
+    </div>,
+    document.body
   );
 }
 
@@ -184,8 +177,9 @@ const Membership = () => {
 
   return (
     <div className="membership-page">
-      {/* Header Profil */}
-      <header className="membership-header">
+      {/* Header + Kartu Keanggotaan: area navy tema */}
+      <div className="membership-hero">
+        <header className="membership-header">
         <div className="membership-header__identity">
           <div className="membership-avatar">
             {profileImage ? (
@@ -219,13 +213,7 @@ const Membership = () => {
 
       {/* Kartu Keanggotaan */}
       <div className="membership-card-wrap">
-        <div
-          className="membership-card"
-          style={{
-            background: `linear-gradient(135deg, ${tierInfo.gradient[0]} 0%, ${tierInfo.gradient[1]} 100%)`,
-            boxShadow: `0 15px 30px ${tierInfo.colors.primary}40`,
-          }}
-        >
+        <div className="membership-card">
           {/* Card Decorations */}
           <div style={{ position: 'absolute', right: '-10%', top: '-20%', opacity: 0.15 }}>
             <Crown size={180} color="white" />
@@ -253,6 +241,7 @@ const Membership = () => {
             </p>
           </div>
         </div>
+      </div>
       </div>
 
       {/* Konten Akun & Keamanan */}
