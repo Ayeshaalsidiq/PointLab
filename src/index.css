@@ -1592,12 +1592,15 @@ button.nav-item.qr-item {
   }
 }
 .membership-hero {
+  --card-half: 96px;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.20), transparent 42%),
-    radial-gradient(circle at 0% 100%, rgba(59, 130, 246, 0.18), transparent 40%),
-    linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0F172A 100%);
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.20), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.12), transparent 38%),
+    linear-gradient(135deg, #FF7A03 0%, #FF9A3D 55%, #FF7A03 100%);
+  border-bottom-left-radius: 100% 64px;
+  border-bottom-right-radius: 100% 64px;
 }
 
 .membership-hero::before {
@@ -1607,19 +1610,13 @@ button.nav-item.qr-item {
   top: -20%;
   width: 55%;
   height: 70%;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.20), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.20), transparent 65%);
   pointer-events: none;
 }
 
-.membership-hero::after {
-  content: '';
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.40), transparent);
-  pointer-events: none;
+.membership-hero__spacer {
+  height: var(--card-half);
+  flex-shrink: 0;
 }
 
 .membership-header {
@@ -1644,11 +1641,12 @@ button.nav-item.qr-item {
   width: 56px;
   height: 56px;
   border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
   background: linear-gradient(135deg, #F97316 0%, #F59E0B 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.28);
+  box-shadow: 0 8px 20px rgba(124, 45, 18, 0.28);
   overflow: hidden;
   color: #0F172A;
   font-size: 1.5rem;
@@ -1669,15 +1667,17 @@ button.nav-item.qr-item {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.25;
+  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.30);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .membership-header__phone {
   margin: 0.15rem 0 0;
-  color: #CBD5E1;
+  color: #FFFFFF;
   font-size: 0.85rem;
   line-height: 1.35;
+  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.35);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1685,18 +1685,20 @@ button.nav-item.qr-item {
 .membership-header__nim {
   display: block;
   margin-top: 0.1rem;
-  color: #94A3B8;
+  color: #FFFFFF;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.35);
 }
 .membership-icon-button {
   flex: 0 0 auto;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.12);
-  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(124, 45, 18, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1704,11 +1706,13 @@ button.nav-item.qr-item {
   transition: background 0.2s ease;
 }
 .membership-icon-button:hover {
-  background: rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.28);
 }
 .membership-card-wrap {
+  --card-half: 96px;
   position: relative;
   z-index: 1;
+  margin-top: calc(-1 * var(--card-half));
   padding: 0 1rem 1rem;
   flex-shrink: 0;
 }
@@ -1721,11 +1725,8 @@ button.nav-item.qr-item {
   flex-direction: column;
   justify-content: space-between;
   min-height: 160px;
-  border: 1px solid rgba(249, 115, 22, 0.22);
-  background:
-    radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.22), transparent 45%),
-    linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #111827 100%);
-  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+  border: none;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.18);
 }
 .membership-content {
   flex: 1 1 auto;

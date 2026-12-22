@@ -177,7 +177,7 @@ const Membership = () => {
 
   return (
     <div className="membership-page">
-      {/* Header + Kartu Keanggotaan: area navy tema */}
+      {/* Header: latar oranye PointLab dengan lengkungan di bawah */}
       <div className="membership-hero">
         <header className="membership-header">
         <div className="membership-header__identity">
@@ -211,37 +211,45 @@ const Membership = () => {
         </div>
       </header>
 
-      {/* Kartu Keanggotaan */}
+      {/* Spacer setengah tinggi kartu: batas lengkungan oranye di tengah kartu */}
+      <div className="membership-hero__spacer" aria-hidden="true" />
+      </div>
+
+      {/* Kartu Keanggotaan: separuh atasnya di atas oranye, separuh bawahnya di atas light */}
       <div className="membership-card-wrap">
-        <div className="membership-card">
+        <div
+          className="membership-card"
+          style={{
+            background: `linear-gradient(135deg, ${tierInfo.gradient?.[0] || '#94A3B8'}, ${tierInfo.gradient?.[1] || '#475569'})`,
+          }}
+        >
           {/* Card Decorations */}
           <div style={{ position: 'absolute', right: '-10%', top: '-20%', opacity: 0.15 }}>
             <Crown size={180} color="white" />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative', zIndex: 1 }}>
             <div>
-              <span style={{ background: 'rgba(255,255,255,0.25)', padding: '0.3rem 0.75rem', borderRadius: '99px', fontSize: '0.7rem', fontWeight: 700, color: 'white', letterSpacing: '1px', textTransform: 'uppercase' }}>
+              <span style={{ background: 'rgba(15, 23, 42, 0.38)', padding: '0.3rem 0.75rem', borderRadius: '99px', fontSize: '0.7rem', fontWeight: 700, color: 'white', letterSpacing: '1px', textTransform: 'uppercase', boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.25)' }}>
                 {tierInfo.name}
               </span>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <p style={{ margin: '0 0 0.25rem 0', fontSize: '0.75rem', color: 'rgba(255,255,255,0.8)', fontWeight: 500 }}>Total Poin</p>
-              <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: 'white' }}>{points.toLocaleString('id-ID')}</h2>
+              <p style={{ margin: '0 0 0.25rem 0', fontSize: '0.75rem', color: 'rgba(255,255,255,0.85)', fontWeight: 500, textShadow: '0 1px 2px rgba(15, 23, 42, 0.35)' }}>Total Poin</p>
+              <h2 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 800, color: 'white', textShadow: '0 1px 3px rgba(15, 23, 42, 0.40)' }}>{points.toLocaleString('id-ID')}</h2>
             </div>
           </div>
           <div style={{ position: 'relative', zIndex: 1, marginTop: '2rem' }}>
-            <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.8rem', color: 'rgba(255,255,255,0.9)', fontWeight: 500 }}>
+            <p style={{ margin: '0 0 0.5rem 0', fontSize: '0.8rem', color: 'rgba(255,255,255,0.92)', fontWeight: 500, textShadow: '0 1px 2px rgba(15, 23, 42, 0.35)' }}>
               {tierInfo.id === 3 ? 'Tingkat Keanggotaan Tertinggi!' : `Progress ke ${tierInfo.nextTier}`}
             </p>
             <div style={{ height: '6px', background: 'rgba(255,255,255,0.3)', borderRadius: '99px', overflow: 'hidden' }}>
               <div style={{ width: `${tierInfo.progress}%`, height: '100%', background: 'white', borderRadius: '99px' }}></div>
             </div>
-            <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.7rem', color: 'rgba(255,255,255,0.9)' }}>
+            <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)', textShadow: '0 1px 2px rgba(15, 23, 42, 0.35)' }}>
               {tierInfo.id === 3 ? 'Terima kasih telah menjadi pelanggan setia.' : `${(tierInfo.nextPoints - points).toLocaleString('id-ID')} poin lagi menuju tier berikutnya!`}
             </p>
           </div>
         </div>
-      </div>
       </div>
 
       {/* Konten Akun & Keamanan */}
